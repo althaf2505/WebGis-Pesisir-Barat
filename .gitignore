@@ -1,0 +1,21 @@
+# Kredensial & Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies & Logs
+node_modules/
+logs/
+npm-debug.log*
+
+# Data mentah, raster besar, & backup lokal
+data/raw/
+data/processed/
+data/karantina/
+backup_*/
+outputs/
+webgis/
+webgis.zip
+*.docx
+__pycache__/
+*.pyc

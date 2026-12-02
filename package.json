@@ -1,0 +1,21 @@
+{
+  "name": "webgis-mangrove-pasir-sakti",
+  "version": "2.0.0",
+  "description": "Pemantauan Bulanan Kesehatan Mangrove dan Prioritas Lokasi Tanam KTH Kecamatan Pasir Sakti Berbasis WebGIS (Express + Supabase PostGIS + Vercel)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "db:import": "node database/import_referensi.js",
+    "test:api": "node backend/tests/run_api_tests.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "ringkasan_umum": {
+    "wilayah_kajian": "Kecamatan Pasir Sakti",
+    "kabupaten": "Lampung Timur",
+    "provinsi": "Lampung",
+    "luas_kecamatan_ha": 12213.94,
+    "jumlah_desa": 8,
+    "desa_pesisir": [
+      "Labuhan Ratu",
+      "Purworejo",
+      "Mulyo Sari"
+    ],
+    "luas_mangrove_esa_ha": 111.82,
+    "luas_mangrove_gmw_ha": 225.85,
+    "persentase_mangrove_terhadap_wilayah": 0.92,
+    "panjang_garis_pantai_km": 10.24,
+    "jumlah_transek_dsas": 102,
+    "total_kebutuhan_bibit_tinggi": 1195436,
+    "total_kebutuhan_bibit_sedang": 1502072,
+    "area_referensi_raster_ha": 111.68,
+    "jumlah_piksel_referensi": 11168
+  },
+  "tutupan_lahan": [
+    {
+      "kelas_val": 10,
+      "nama_id": "Hutan Darat / Pepohonan",
+      "kategori": "Vegetasi",
+      "luas_ha": 2731.7,
+      "persen": 22.38
+    },
+    {
+      "kelas_val": 20,
+      "nama_id": "Semak Belukar",
+      "kategori": "Vegetasi",
+      "luas_ha": 0.64,
+      "persen": 0.01
+    },
+    {
+      "kelas_val": 30,
+      "nama_id": "Padang Rumput",
+      "kategori": "Vegetasi Alami",
+      "luas_ha": 834.78,
+      "persen": 6.84
+    },
+    {
+      "kelas_val": 40,
+      "nama_id": "Lahan Pertanian / Tegalan",
+      "kategori": "Budidaya",
+      "luas_ha": 3974.48,
+      "persen": 32.56
+    },
+    {
+      "kelas_val": 50,
+      "nama_id": "Permukiman & Bangunan",
+      "kategori": "Terbangun",
+      "luas_ha": 616.34,
+      "persen": 5.05
+    },
+    {
+      "kelas_val": 60,
+      "nama_id": "Lahan Terbuka",
+      "kategori": "Lahan Terbuka",
+      "luas_ha": 18.19,
+      "persen": 0.15
+    },
+    {
+      "kelas_val": 80,
+      "nama_id": "Perairan & Tambak",
+      "kategori": "Perairan / Tambak",
+      "luas_ha": 2249.37,
+      "persen": 18.43
+    },
+    {
+      "kelas_val": 90,
+      "nama_id": "Rawa / Lahan Basah",
+      "kategori": "Lahan Basah",
+      "luas_ha": 1668.75,
+      "persen": 13.67
+    },
+    {
+      "kelas_val": 95,
+      "nama_id": "Hutan Mangrove",
+      "kategori": "Mangrove",
+      "luas_ha": 111.82,
+      "persen": 0.92
+    }
+  ],
+  "tren_kesehatan_bulanan": [
+    {
+      "periode": "2026-03",
+      "nama_bulan": "Maret 2026",
+      "cakupan_data_pct": 19.6,
+      "cakupan_bebas_awan_pct": 19.6,
+      "status_kualitas": "Rendah",
+      "luas_sehat_ha": 18.76,
+      "luas_waspada_ha": 1.01,
+      "luas_kritis_ha": 2.12,
+      "pct_sehat": 16.8,
+      "catatan_kualitas": "Kualitas pengamatan rendah akibat tutupan awan kumulus pesisir mencapai 80,4% dan over-koreksi radiometrik."
+    },
+    {
+      "periode": "2026-04",
+      "nama_bulan": "April 2026",
+      "cakupan_data_pct": 21.17,
+      "cakupan_bebas_awan_pct": 21.17,
+      "status_kualitas": "Rendah",
+      "luas_sehat_ha": 18.97,
+      "luas_waspada_ha": 1.05,
+      "luas_kritis_ha": 3.62,
+      "pct_sehat": 16.99,
+      "catatan_kualitas": "Kualitas pengamatan rendah akibat tutupan awan kumulus pesisir mencapai 78,8% dan over-koreksi radiometrik."
+    },
+    {
+      "periode": "2026-05",
+      "nama_bulan": "Mei 2026",
+      "cakupan_data_pct": 14.82,
+      "cakupan_bebas_awan_pct": 14.82,
+      "status_kualitas": "Rendah",
+      "luas_sehat_ha": 9.71,
+      "luas_waspada_ha": 0.44,
+      "luas_kritis_ha": 6.4,
+      "pct_sehat": 8.69,
+      "catatan_kualitas": "Kualitas pengamatan rendah akibat tutupan awan kumulus pesisir mencapai 85,2% dan pasang purnama (spring tide)."
+    },
+    {
+      "periode": "2026-06",
+      "nama_bulan": "Juni 2026",
+      "cakupan_data_pct": 57.27,
+      "cakupan_bebas_awan_pct": 57.27,
+      "status_kualitas": "Terbatas",
+      "luas_sehat_ha": 55.16,
+      "luas_waspada_ha": 1.79,
+      "luas_kritis_ha": 7.01,
+      "pct_sehat": 49.39,
+      "catatan_kualitas": "Cakupan cerah meningkat (57,27%), namun 57,6% kanopi lebat terpotong oleh clipping radiometrik Red <= 0."
+    },
+    {
+      "periode": "2026-07",
+      "nama_bulan": "Juli 2026",
+      "cakupan_data_pct": 69.99,
+      "cakupan_bebas_awan_pct": 69.99,
+      "status_kualitas": "Terbatas",
+      "luas_sehat_ha": 67.36,
+      "luas_waspada_ha": 1.4,
+      "luas_kritis_ha": 9.4,
+      "pct_sehat": 60.32,
+      "catatan_kualitas": "Cakupan bebas awan 69,99%, namun 81,6% kanopi mengalami over-koreksi radiometrik aerosol pesisir."
+    },
+    {
+      "periode": "2026-08",
+      "nama_bulan": "Agustus 2026",
+      "cakupan_data_pct": 83.66,
+      "cakupan_bebas_awan_pct": 83.66,
+      "status_kualitas": "Terbatas",
+      "luas_sehat_ha": 81.61,
+      "luas_waspada_ha": 1.95,
+      "luas_kritis_ha": 9.87,
+      "pct_sehat": 73.07,
+      "catatan_kualitas": "Cakupan bebas awan 83,66%, namun 75,7% kanopi memiliki Red negatif akibat over-subtraction aerosol."
+    },
+    {
+      "periode": "2026-09",
+      "nama_bulan": "September 2026",
+      "cakupan_data_pct": 100.0,
+      "cakupan_bebas_awan_pct": 100.0,
+      "status_kualitas": "Baseline awal",
+      "luas_sehat_ha": 83.35,
+      "luas_waspada_ha": 7.31,
+      "luas_kritis_ha": 21.02,
+      "pct_sehat": 74.63,
+      "catatan_kualitas": "Cakupan bebas awan 100%, 89,09% piksel berada dalam rentang (-1,1) dengan median 0,8597. Ditetapkan sebagai baseline awal."
+    }
+  ],
+  "dinamika_garis_pantai": {
+    "rekap_kelas": {
+      "Abrasi Ringan": 58,
+      "Akresi Sedang": 22,
+      "Abrasi Sedang": 19,
+      "Akresi Ringan": 3
+    },
+    "rata_rata_epr_desa": {
+      "Labuhan Ratu": 3.59,
+      "Luar Pasir Sakti": -0.5,
+      "Mulyo Sari": -3.23
+    },
+    "catatan_metodologi": "58 transek pada segmen tengah berstatus Belum Terverifikasi Lapangan (Indikatif) karena batas administrasi darat berjarak 300-600 m dari garis pantai acuan. Perhitungan multitemporal definitif memerlukan data garis pantai pasang surut multitemporal."
+  },
+  "prioritas_rehabilitasi": {
+    "total_kebutuhan_bibit": 2697508,
+    "catatan_teknis_bibit": "Kebutuhan bibit merupakan estimasi berbasis luasan dan asumsi kerapatan tanam. Pada tambak aktif, penanaman perlu mempertimbangkan sistem silvofishery dan ketersediaan pematang.",
+    "rekap_kelas": [
+      {
+        "kelas_prioritas": "Rendah",
+        "jumlah_grid": 19,
+        "total_luas_ha": 19.0,
+        "total_bibit": 0
+      },
+      {
+        "kelas_prioritas": "Sedang",
+        "jumlah_grid": 676,
+        "total_luas_ha": 676.0,
+        "total_bibit": 1502072
+      },
+      {
+        "kelas_prioritas": "Tinggi",
+        "jumlah_grid": 269,
+        "total_luas_ha": 269.0,
+        "total_bibit": 1195436
+      }
+    ],
+    "rekap_desa": [
+      {
+        "desa": "Labuhan Ratu",
+        "kelas_prioritas": "Rendah",
+        "jumlah_grid": 10,
+        "total_luas_ha": 10.0,
+        "total_bibit": 0
+      },
+      {
+        "desa": "Labuhan Ratu",
+        "kelas_prioritas": "Sedang",
+        "jumlah_grid": 357,
+        "total_luas_ha": 357.0,
+        "total_bibit": 793254
+      },
+      {
+        "desa": "Labuhan Ratu",
+        "kelas_prioritas": "Tinggi",
+        "jumlah_grid": 19,
+        "total_luas_ha": 19.0,
+        "total_bibit": 84436
+      },
+      {
+        "desa": "Mulyo Sari",
+        "kelas_prioritas": "Rendah",
+        "jumlah_grid": 3,
+        "total_luas_ha": 3.0,
+        "total_bibit": 0
+      },
+      {
+        "desa": "Mulyo Sari",
+        "kelas_prioritas": "Sedang",
+        "jumlah_grid": 109,
+        "total_luas_ha": 109.0,
+        "total_bibit": 242198
+      },
+      {
+        "desa": "Mulyo Sari",
+        "kelas_prioritas": "Tinggi",
+        "jumlah_grid": 244,
+        "total_luas_ha": 244.0,
+        "total_bibit": 1084336
+      },
+      {
+        "desa": "Purworejo",
+        "kelas_prioritas": "Rendah",
+        "jumlah_grid": 6,
+        "total_luas_ha": 6.0,
+        "total_bibit": 0
+      },
+      {
+        "desa": "Purworejo",
+        "kelas_prioritas": "Sedang",
+        "jumlah_grid": 210,
+        "total_luas_ha": 210.0,
+        "total_bibit": 466620
+      },
+      {
+        "desa": "Purworejo",
+        "kelas_prioritas": "Tinggi",
+        "jumlah_grid": 6,
+        "total_luas_ha": 6.0,
+        "total_bibit": 26664
+      }
+    ],
+    "bobot_ahp_saaty": {
+      "k1_kesehatan_ndvi": 28.78,
+      "k2_abrasi_epr": 28.78,
+      "k3_jarak_pantai": 17.04,
+      "k4_jarak_muara": 9.78,
+      "k5_elevasi_dem": 9.78,
+      "k6_aksesibilitas": 5.85,
+      "lambda_max": 6.0402,
+      "ci": 0.008,
+      "cr": 0.0065
+    }
+  },
+  "desa_statistik": [
+    {
+      "adm4_name": "Kedung Ringin",
+      "luas_ha": 802.3481901603046,
+      "pct_mangrove_sehat": 0.0,
+      "luas_masker_mangrove_ha": 0.0,
+      "luas_sehat_ha": 0.0,
+      "luas_kritis_ha": 0.0
+    },
+    {
+      "adm4_name": "Labuhan Ratu",
+      "luas_ha": 1711.94390646636,
+      "pct_mangrove_sehat": 72.4,
+      "luas_masker_mangrove_ha": 53.85,
+      "luas_sehat_ha": 38.99,
+      "luas_kritis_ha": 14.73
+    },
+    {
+      "adm4_name": "Mekar Sari",
+      "luas_ha": 1339.2859750628625,
+      "pct_mangrove_sehat": 0.0,
+      "luas_masker_mangrove_ha": 0.0,
+      "luas_sehat_ha": 0.0,
+      "luas_kritis_ha": 0.0
+    },
+    {
+      "adm4_name": "Mulyo Sari",
+      "luas_ha": 1912.9446831887399,
+      "pct_mangrove_sehat": 31.64,
+      "luas_masker_mangrove_ha": 27.18,
+      "luas_sehat_ha": 8.6,
+      "luas_kritis_ha": 18.48
+    },
+    {
+      "adm4_name": "Pasir Sakti",
+      "luas_ha": 1201.3150335986707,
+      "pct_mangrove_sehat": 0.0,
+      "luas_masker_mangrove_ha": 0.0,
+      "luas_sehat_ha": 0.0,
+      "luas_kritis_ha": 0.0
+    },
+    {
+      "adm4_name": "Purworejo",
+      "luas_ha": 1542.1254780986826,
+      "pct_mangrove_sehat": 23.16,
+      "luas_masker_mangrove_ha": 30.65,
+      "luas_sehat_ha": 7.1,
+      "luas_kritis_ha": 22.8
+    },
+    {
+      "adm4_name": "Rejo Mulyo",
+      "luas_ha": 2058.7148235517843,
+      "pct_mangrove_sehat": 0.0,
+      "luas_masker_mangrove_ha": 0.0,
+      "luas_sehat_ha": 0.0,
+      "luas_kritis_ha": 0.0
+    },
+    {
+      "adm4_name": "Sumur Kucing",
+      "luas_ha": 1637.742671346995,
+      "pct_mangrove_sehat": 0.0,
+      "luas_masker_mangrove_ha": 0.0,
+      "luas_sehat_ha": 0.0,
+      "luas_kritis_ha": 0.0
+    }
+  ],
+  "baseline_september_2026": {
+    "bulan": "September 2026",
+    "area_referensi_raster_ha": 111.68,
+    "jumlah_piksel_referensi": 11168,
+    "piksel_ndvi_rentang_min1_1": 9950,
+    "proporsi_piksel_rentang_min1_1_pct": 89.09,
+    "label_proporsi": "Proporsi piksel dengan NDVI dalam rentang (-1,1)",
+    "median_ndvi_subset": 0.8597,
+    "rata_rata_ndvi_subset": 0.6551,
+    "piksel_clipped_1": 1123,
+    "piksel_clipped_min1": 95,
+    "status_kualitas": "Baseline awal",
+    "keterangan_metodologis": "Maret–Agustus 2026 memiliki keterbatasan kualitas pengamatan dan radiometrik. Perbandingan antarbulan belum dapat digunakan untuk menyimpulkan tren kesehatan mangrove. September 2026 digunakan sebagai baseline awal, bukan validasi kesehatan lapangan.",
+    "catatan_radiometrik": "Hasil ini belum membuktikan seluruh piksel memiliki reflektansi permukaan yang valid secara radiometrik. September 2026 digunakan sebagai baseline awal kondisi tutupan tajuk, bukan validasi diagnosis kesehatan lapangan.",
+    "kesehatan_qgis_p2": {
+      "sumber_raster": "data/processed/s2_kesehatan_2026-09.tif",
+      "total_luas_ha": 111.68,
+      "sehat_ha": 54.69,
+      "sehat_pct": 49.0,
+      "waspada_ha": 0.98,
+      "waspada_pct": 0.9,
+      "kritis_ha": 56.01,
+      "kritis_pct": 50.2,
+      "catatan": "Klasifikasi raster P2 QGIS menggunakan ambang NDVI (0.35 dan 0.55) serta aturan penurunan 1 kelas apabila Delta NDVI <= -0.15. Merupakan proksi kerapatan tajuk spektral (canopy density proxy), bukan diagnosis patologis kematian biologis pohon."
+    }
+  }
+}

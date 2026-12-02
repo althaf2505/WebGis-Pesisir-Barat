@@ -1,0 +1,199 @@
+proyek:
+  judul: Pemantauan Bulanan Kesehatan Mangrove dan Prioritas Lokasi Tanam untuk Kelompok
+    Tani Hutan di Kecamatan Pasir Sakti, Kabupaten Lampung Timur Berbasis WebGIS
+  judul_pendek: Pemantauan Mangrove & Prioritas Tanam Kec. Pasir Sakti
+  wilayah_fokus: Pasir Sakti
+  kabupaten: Lampung Timur
+  provinsi: Lampung
+  crs_analisis: EPSG:32748
+  crs_web: EPSG:4326
+aoi:
+  kecamatan_fokus: Pasir Sakti
+  aoi_buffer_km: 10.0
+  buffer_laut_km: 3.0
+  sertakan_kecamatan_berbatasan: true
+periode:
+  awal: 2026-05
+  akhir: 2026-09
+  demo: 2026-10
+  minimal_berurutan: 5
+  cakupan_terbatas: 60.0
+  cakupan_minimum: 30.0
+  scl_awan_ditolak:
+  - 0
+  - 1
+  - 3
+  - 8
+  - 9
+  - 10
+  - 11
+kesehatan:
+  status_validasi: BELUM DIVALIDASI
+  status_kalibrasi: BELUM DIKALIBRASI
+  ambang_ndvi:
+    sehat_min: 0.55
+    waspada_min: 0.35
+    kritis_max: 0.35
+  ambang_tren_turun_kritis: -0.08
+  peringatan_dini_turun_pct: 5.0
+  kelas:
+  - kode: 1
+    nama: Kritis
+    warna: '#d73027'
+  - kode: 2
+    nama: Waspada
+    warna: '#fc8d59'
+  - kode: 3
+    nama: Sehat
+    warna: '#1a9850'
+garis_pantai:
+  tahun_musim_kering:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  - 2026
+  bulan_musim_kering:
+  - 6
+  - 7
+  - 8
+  - 9
+  ambang_mndwi: 0.0
+  jarak_transek_m: 100.0
+  panjang_transek_m: 1200.0
+  ambang_abrasi_epr: -1.0
+  batas_maks_awan_persen: 35.0
+  catatan_pasang_surut: Garis pantai diekstrak dari komposit median musim kering tanpa
+    koreksi tinggi pasang surut lokal (keterbatasan data pasang surut).
+buffer:
+  zona_abrasi_m:
+  - 0
+  - 100
+  - 250
+  - 500
+  - 1000
+  zona_muara_sungai_m:
+  - 0
+  - 150
+  - 350
+  - 750
+  - 1500
+ahp:
+  cr_maks: 0.1
+  kriteria:
+  - kondisi_kesehatan
+  - ancaman_abrasi_epr
+  - jarak_pantai_terabrasi
+  - jarak_muara_sungai
+  - elevasi_pasang_surut
+  - aksesibilitas
+  label_kriteria:
+    kondisi_kesehatan: Kondisi Kesehatan Mangrove
+    ancaman_abrasi_epr: Ancaman Abrasi (EPR)
+    jarak_pantai_terabrasi: Jarak ke Garis Pantai Terabrasi
+    jarak_muara_sungai: Jarak ke Muara / Sungai
+    elevasi_pasang_surut: Elevasi / Zona Pasang Surut (DEM)
+    aksesibilitas: Aksesibilitas (Jalan, Dermaga, Pembibitan KTH)
+  matriks_perbandingan:
+  - - 1.0
+    - 1.0
+    - 2.0
+    - 3.0
+    - 3.0
+    - 4.0
+  - - 1.0
+    - 1.0
+    - 2.0
+    - 3.0
+    - 3.0
+    - 4.0
+  - - 0.5
+    - 0.5
+    - 1.0
+    - 2.0
+    - 2.0
+    - 3.0
+  - - 0.333
+    - 0.333
+    - 0.5
+    - 1.0
+    - 1.0
+    - 2.0
+  - - 0.333
+    - 0.333
+    - 0.5
+    - 1.0
+    - 1.0
+    - 2.0
+  - - 0.25
+    - 0.25
+    - 0.333
+    - 0.5
+    - 0.5
+    - 1.0
+prioritas:
+  ukuran_grid_m: 100.0
+  kelas:
+  - nama: Rendah
+    min_skor: 0.0
+    max_skor: 0.4
+    warna: '#fef0d9'
+  - nama: Sedang
+    min_skor: 0.4
+    max_skor: 0.65
+    warna: '#fdcc8a'
+  - nama: Tinggi
+    min_skor: 0.65
+    max_skor: 1.01
+    warna: '#d7301f'
+  top_n_per_kth: 5
+  jarak_tanam_m: 1.5
+  asumsi_jarak_tanam: ASUMSI jarak tanam 1,5 m x 1,5 m (~4.444 bibit/ha) untuk Rhizophora
+    sp. pada rehabilitasi pesisir; wajib dirujuk ke pedoman teknis KemenLHK / literatur.
+  service_area_mode: radius
+  service_area_radius_m: 3000.0
+simbologi:
+  p1:
+    warna_pasir_sakti: '#1b9e77'
+    warna_kecamatan_sekitar: '#e0e0e0'
+    warna_masking_luar: '#f2f2f2'
+    warna_sungai: '#2b8cbe'
+    warna_jalan: '#636363'
+    warna_mangrove: '#238b45'
+  p3_epr_breaks:
+  - -999.0
+  - -5.0
+  - -1.5
+  - -0.3
+  - 0.3
+  - 1.5
+  - 5.0
+  - 999.0
+  p3_epr_warna:
+  - '#b2182b'
+  - '#ef8a62'
+  - '#fddbc7'
+  - '#f7f7f7'
+  - '#d1e5f0'
+  - '#67a9cf'
+  - '#2166ac'
+  p5_natural_breaks_5kelas:
+  - 0.0
+  - 23.16
+  - 42.59
+  - 61.48
+  - 87.6
+  - 100.0
+  p5_warna_sequential:
+  - '#edf8e9'
+  - '#bae4b3'
+  - '#74c476'
+  - '#31a354'
+  - '#006d2c'
+  p6_warna_simbol: '#d95f0e'
+layout:
+  ukuran_kertas: A4
+  orientasi: Landscape
+  dpi: 300
+  alpha_basemap_satelit: 0.45

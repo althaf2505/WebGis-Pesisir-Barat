@@ -1,0 +1,8 @@
+Periode,Nama_Bulan,Total_Mangrove_Pasir_Sakti_ha,Piksel_Teramati_Bebas_Awan,Luas_Teramati_ha,Persen_Cakupan_Bebas_Awan,NDVI_Min,NDVI_Max,NDVI_Mean,NDVI_Std,NDVI_Median,Piksel_Tepat_1_0,Persen_Piksel_Tepat_1_0,Piksel_Tepat_Minus_1_0,Luas_Sehat_ha,Persen_Sehat_Dlm_Teramati,Persen_Sehat_Dlm_Total_Mangrove,Luas_Waspada_ha,Persen_Waspada_Dlm_Teramati,Persen_Waspada_Dlm_Total_Mangrove,Luas_Kritis_ha,Persen_Kritis_Dlm_Teramati,Persen_Kritis_Dlm_Total_Mangrove,Persen_Tertutup_Awan_Dlm_Total,Status_Observasi
+2026-03,Maret 2026,111.68,2189,21.89,19.6,-1.0,1.0,0.8462,0.3937,1.0,1693,77.34,61,18.76,85.7,16.8,1.01,4.61,0.9,2.12,9.68,1.9,80.4,Cakupan Terbatas (Awan Tinggi)
+2026-04,April 2026,111.68,2364,23.64,21.17,-1.0,1.0,0.7555,0.5208,1.0,1713,72.46,79,18.97,80.25,16.99,1.05,4.44,0.94,3.62,15.31,3.24,78.83,Cakupan Terbatas (Awan Tinggi)
+2026-05,Mei 2026,111.68,1655,16.55,14.82,-1.0,1.0,0.4412,0.6773,1.0,834,50.39,17,9.71,58.67,8.69,0.44,2.66,0.39,6.4,38.67,5.73,85.18,Cakupan Terbatas (Awan Tinggi)
+2026-06,Juni 2026,111.68,6396,63.96,57.27,-1.0,1.0,0.8172,0.3641,1.0,3681,57.55,38,55.16,86.24,49.39,1.79,2.8,1.6,7.01,10.96,6.28,42.73,Cakupan Bebas Awan Memadai
+2026-07,Juli 2026,111.68,7816,78.16,69.99,-0.7203,1.0,0.8396,0.3929,1.0,6375,81.56,0,67.36,86.18,60.32,1.4,1.79,1.25,9.4,12.03,8.42,30.01,Cakupan Bebas Awan Memadai
+2026-08,Agustus 2026,111.68,9343,93.43,83.66,-1.0,1.0,0.8344,0.4063,1.0,7071,75.68,21,81.61,87.35,73.07,1.95,2.09,1.75,9.87,10.56,8.84,16.34,Cakupan Bebas Awan Memadai
+2026-09,September 2026,111.68,11168,111.68,100.0,-1.0,1.0,0.6757,0.4516,0.8833,1123,10.06,95,83.35,74.63,74.63,7.31,6.55,6.55,21.02,18.82,18.82,0.0,Cakupan Bebas Awan Memadai

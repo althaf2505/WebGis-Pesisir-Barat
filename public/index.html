@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIG Mangrove Pasir Sakti — Pemantauan Kesehatan Mangrove & Prioritas Tanam KTH</title>
+
+  <!-- FontAwesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom SI-PPEM Theme CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & NAVIGATION BAR (STANDAR SI-PPEM)
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-wrapper">
+        <div class="brand-logo">
+          <i class="fa-solid fa-tree"></i>
+        </div>
+        <div class="brand-text">
+          <h1>SIG <span>MANGROVE</span> PASIR SAKTI</h1>
+          <p>Pemantauan Kesehatan Mangrove & Prioritas Lokasi Tanam KTH | Lampung Timur</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a class="nav-link active" data-tab="tab-home">
+          <i class="fa-solid fa-gauge-high"></i> Beranda
+        </a>
+        <a class="nav-link" data-tab="tab-map">
+          <i class="fa-solid fa-map-location-dot"></i> Peta Interaktif
+          <span class="nav-badge">WebGIS</span>
+        </a>
+        <a class="nav-link" data-tab="tab-analysis">
+          <i class="fa-solid fa-chart-pie"></i> Analisis & Metodologi
+        </a>
+        <a class="nav-link" data-tab="tab-metadata">
+          <i class="fa-solid fa-book-atlas"></i> Katalog & Unduh Peta
+        </a>
+        <a class="nav-link" data-tab="tab-profile">
+          <i class="fa-solid fa-users-line"></i> Profil Wilayah & KTH
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="main-container">
+
+    <!-- --------------------------------------------------------------------
+         TAB 1: BERANDA / DASHBOARD OVERVIEW
+         -------------------------------------------------------------------- -->
+    <section id="tab-home" class="tab-pane active">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Dashboard Pemantauan Kawasan Mangrove</h2>
+          <p class="section-subtitle">Ringkasan geospasial kondisi biofisik, dinamika pesisir, dan rekomendasi rehabilitasi di Kecamatan Pasir Sakti.</p>
+        </div>
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+          <span class="badge-tag badge-info"><i class="fa-solid fa-satellite"></i> Sentinel-2 MSI & ESA WorldCover</span>
+          <span class="badge-tag badge-success"><i class="fa-solid fa-check-double"></i> Sinkron Audit Tahap 4</span>
+          <span class="badge-tag badge-warning"><i class="fa-solid fa-flask"></i> Proksi Spektral (Belum Uji Lapangan)</span>
+        </div>
+      </div>
+
+      <!-- KPI METRIC CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Luas Wilayah Kajian</span>
+            <div class="kpi-icon"><i class="fa-solid fa-vector-square"></i></div>
+          </div>
+          <div class="kpi-value"><span id="kpi-luas-kecamatan">12.206</span><span class="kpi-unit">ha</span></div>
+          <div class="kpi-subtext"><span class="badge-tag badge-info">8 Desa</span> 3 Desa Pesisir Fokus</div>
+        </div>
+
+        <div class="kpi-card kpi-secondary">
+          <div class="kpi-header">
+            <span class="kpi-label">Masker Mangrove (ESA 2021)</span>
+            <div class="kpi-icon"><i class="fa-solid fa-seedling"></i></div>
+          </div>
+          <div class="kpi-value"><span id="kpi-luas-mangrove">111.68</span><span class="kpi-unit">ha</span></div>
+          <div class="kpi-subtext"><span class="badge-tag badge-warning">GMW: 225,85 ha</span> 11.168 piksel (10m)</div>
+        </div>
+
+        <div class="kpi-card kpi-coral">
+          <div class="kpi-header">
+            <span class="kpi-label">Panjang Pantai Terkaji</span>
+            <div class="kpi-icon"><i class="fa-solid fa-water"></i></div>
+          </div>
+          <div class="kpi-value"><span id="kpi-garis-pantai">10.24</span><span class="kpi-unit">km</span></div>
+          <div class="kpi-subtext"><span class="badge-tag badge-danger">102 Transek DSAS</span> Abrasi Aktif Mulyo Sari</div>
+        </div>
+
+        <div class="kpi-card kpi-amber">
+          <div class="kpi-header">
+            <span class="kpi-label">Kebutuhan Bibit (Prioritas Tinggi)</span>
+            <div class="kpi-icon"><i class="fa-solid fa-plant-wilt"></i></div>
+          </div>
+          <div class="kpi-value"><span id="kpi-kebutuhan-bibit">1.195.436</span><span class="kpi-unit">btg</span></div>
+          <div class="kpi-subtext"><span class="badge-tag badge-success">269 ha Tinggi</span> Estimasi Batas Atas (4.444/ha)</div>
+        </div>
+      </div>
+
+      <!-- INFORMASI BASELINE AWAL (SEPTEMBER 2026) & KLASIFIKASI P2 QGIS -->
+      <div class="content-card" style="margin-bottom: 1.5rem; border-left: 4px solid var(--primary); background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h3 class="card-title" style="margin-bottom: 0;">
+            <span><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Baseline Awal Kondisi Tajuk Mangrove & Klasifikasi P2 QGIS (September 2026)</span>
+          </h3>
+          <span class="badge-tag badge-success"><i class="fa-solid fa-satellite"></i> Sentinel-2 L2A (10m) — 100% Bebas Awan</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; font-size: 0.85rem; padding: 0.5rem 0;">
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.75rem; display: block;">Bulan Akuisisi Acuan:</span>
+            <b style="color: var(--text-main); font-size: 1rem;">September 2026</b>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.75rem; display: block;">Area Referensi Raster:</span>
+            <b style="color: var(--text-main); font-size: 1rem;">111,68 ha <span style="font-size: 0.78rem; font-weight: normal; color: var(--text-muted);">(11.168 piksel)</span></b>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.75rem; display: block;">Piksel NDVI Rentang (-1, 1):</span>
+            <b id="baseline-piksel-val" style="color: var(--primary); font-size: 1rem;">9.950 piksel</b>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.75rem; display: block;">Proporsi Piksel Rentang (-1, 1):</span>
+            <b id="baseline-proporsi-val" style="color: var(--primary-dark); font-size: 1rem;">89,09%</b>
+          </div>
+          <div>
+            <span style="color: var(--text-muted); font-size: 0.75rem; display: block;">Median NDVI Subset (-1, 1):</span>
+            <b id="baseline-median-val" style="color: var(--secondary); font-size: 1rem;">0,8597</b>
+          </div>
+        </div>
+
+        <!-- Klasifikasi P2 QGIS Sinkron -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-top: 0.65rem; padding: 0.75rem; background: rgba(255,255,255,0.85); border: 1px solid var(--primary-border); border-radius: var(--radius-md); font-size: 0.82rem;">
+          <div>
+            <span class="badge-tag badge-success">P2 QGIS: Sehat</span>
+            <div style="margin-top: 0.25rem;"><b id="p2-sehat-val" style="color: #166534; font-size: 0.95rem;">54.69 ha (49.0%)</b></div>
+          </div>
+          <div>
+            <span class="badge-tag badge-warning">P2 QGIS: Waspada</span>
+            <div style="margin-top: 0.25rem;"><b id="p2-waspada-val" style="color: #92400e; font-size: 0.95rem;">0.98 ha (0.9%)</b></div>
+          </div>
+          <div>
+            <span class="badge-tag badge-danger">P2 QGIS: Kritis</span>
+            <div style="margin-top: 0.25rem;"><b id="p2-kritis-val" style="color: #991b1b; font-size: 0.95rem;">56.01 ha (50.2%)</b></div>
+          </div>
+          <div>
+            <span class="badge-tag badge-info">Aturan Klasifikasi P2</span>
+            <div style="margin-top: 0.25rem; color: var(--text-muted); font-size: 0.76rem;">Ambang NDVI (0,35 / 0,55) + penalti drop &Delta;NDVI &le; -0,15</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.775rem; color: var(--text-muted); margin-top: 0.65rem; margin-bottom: 0; line-height: 1.5; border-top: 1px dashed var(--border-color); padding-top: 0.5rem;">
+          *<b>Catatan Metodologis (Canopy Density Proxy):</b> Angka 89,09% adalah <b>Proporsi piksel dengan NDVI dalam rentang (-1,1)</b> terhadap 11.168 piksel area referensi. Klasifikasi P2 (Sehat/Waspada/Kritis) merupakan <b>proksi kerapatan tajuk spektral</b> (<i>canopy density proxy</i>) yang dipengaruhi oleh variasi pasang surut intertidal, bukan diagnosis patologis kematian biologis pohon mangrove.
+        </p>
+      </div>
+
+      <!-- MAIN CHARTS & MINI MAP ROW -->
+      <div class="grid-2-1">
+        <div class="content-card">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-chart-line"></i> Sebaran Spektral NDVI Bulanan (Sentinel-2 L2A 2026)</span>
+            <span class="badge-tag badge-info">Maret - September 2026</span>
+          </h3>
+          <div style="height: 270px; position: relative;">
+            <canvas id="chart-ndvi-bulanan"></canvas>
+          </div>
+          <div class="callout-warning">
+            <i class="fa-solid fa-triangle-exclamation" style="margin-right: 0.35rem;"></i>
+            <b>Keterangan Metodologis:</b> Maret–Agustus 2026 memiliki keterbatasan kualitas pengamatan dan radiometrik. Perbandingan antarbulan belum dapat digunakan untuk menyimpulkan tren kesehatan mangrove. September 2026 digunakan sebagai baseline awal, bukan validasi kesehatan lapangan.
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; margin-bottom: 0;">
+            *Grafik menampilkan distribusi NDVI tunggal bulanan (September statis: 83,35 ha &ge; 0,55; berbeda dengan produk komposit penyesuaian drop tren P2 QGIS di atas).
+          </p>
+        </div>
+
+        <div class="content-card" style="display: flex; flex-direction: column;">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-map"></i> Tinjauan Spasial Cepat (P2)</span>
+            <span class="badge-tag badge-success">EPSG:4326</span>
+          </h3>
+          <div style="flex: 1; min-height: 245px; border-radius: var(--radius-md); overflow: hidden; position: relative;">
+            <div id="mini-map" style="width: 100%; height: 100%;"></div>
+          </div>
+          <div style="margin-top: 0.75rem; font-size: 0.76rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;">
+            <span><i class="fa-solid fa-circle" style="color: #1a9850;"></i> Sehat (54,69 ha)</span>
+            <span><i class="fa-solid fa-circle" style="color: #fc8d59;"></i> Waspada (0,98 ha)</span>
+            <span><i class="fa-solid fa-circle" style="color: #d73027;"></i> Kritis (56,01 ha)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECOND ROW (2x2 GRID): TUTUPAN LAHAN, DSAS EPR, ESA VS GMW, & P5/P6 DESA -->
+      <div class="grid-2">
+        <div class="content-card">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-chart-pie"></i> Neraca Tutupan Lahan ESA 2021</span>
+            <span class="badge-tag badge-info">9 Kelas (10m)</span>
+          </h3>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-tutupan-lahan"></canvas>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+            Didominasi Pertanian (32,56%), Hutan Darat (22,38%), dan Perairan/Tambak (18,43%). Mangrove: 111,82 ha (0,92%).
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-water-ladder"></i> Laju Abrasi/Akresi Pesisir DSAS (P3)</span>
+            <span class="badge-tag badge-warning">Utara &rarr; Selatan</span>
+          </h3>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-coastline-epr"></canvas>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+            Mulyo Sari (Utara) abrasi aktif (-3,23 m/thn), Segmen Tengah indikatif belum terverifikasi (-0,50 m/thn; 58 transek), Labuhan Ratu (Selatan) akresi (+3,59 m/thn).
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-chart-column"></i> Kesehatan Mangrove per Desa Pesisir (P5 &amp; P6)</span>
+            <span class="badge-tag badge-success">Sept 2026</span>
+          </h3>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-desa-health"></canvas>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+            P5 (% Sehat): Labuhan Ratu 72,4%, Mulyo Sari 31,64%, Purworejo 23,16%. P6 (Luas Kritis): Purworejo 22,80 ha, Mulyo Sari 18,48 ha, Labuhan Ratu 14,73 ha.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3 class="card-title">
+            <span><i class="fa-solid fa-code-compare"></i> Disparitas Masker Mangrove ESA vs GMW</span>
+            <span class="badge-tag badge-info">Multi-Sensor</span>
+          </h3>
+          <div style="height: 240px; position: relative;">
+            <canvas id="chart-mangrove-compare"></canvas>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; text-align: center;">
+            GMW v3 (225,85 ha) mencakup vegetasi pematang tambak, sedangkan ESA WorldCover 10m (111,82 ha vektor / 111,68 ha grid) spesifik kanopi mangrove.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------
+         TAB 2: FULL WEBGIS MAP INTERACTIVE
+         -------------------------------------------------------------------- -->
+    <section id="tab-map" class="tab-pane">
+      <div class="webgis-layout">
+        <!-- SIDEBAR LAYER SWITCHER & FILTERS -->
+        <aside class="sidebar-panel">
+          <div class="sidebar-header">
+            <h3><i class="fa-solid fa-layer-group"></i> Panel Layer &amp; Kontrol</h3>
+            <span class="badge-tag badge-info">P1–P6 Aktif</span>
+          </div>
+
+          <div class="sidebar-body">
+            <!-- Preset Tampilan Peta P1-P6 -->
+            <div class="filter-box">
+              <label><i class="fa-solid fa-wand-magic-sparkles"></i> Mode Tampilan Peta Tematik:</label>
+              <div class="scenario-chips" style="margin-bottom: 0;">
+                <button type="button" class="scenario-chip active" data-map-preset="all">Terpadu</button>
+                <button type="button" class="scenario-chip" data-map-preset="p2">P2 Kesehatan</button>
+                <button type="button" class="scenario-chip" data-map-preset="p3">P3 DSAS</button>
+                <button type="button" class="scenario-chip" data-map-preset="p4">P4 Prioritas</button>
+                <button type="button" class="scenario-chip" data-map-preset="p5">P5 % Sehat</button>
+                <button type="button" class="scenario-chip" data-map-preset="p6">P6 Kritis</button>
+              </div>
+            </div>
+
+            <!-- Filter Desa Pesisir (Arah Utara-Selatan Diperbaiki) -->
+            <div class="filter-box">
+              <label for="select-village-filter"><i class="fa-solid fa-crosshairs"></i> Fokus Desa Pesisir:</label>
+              <select id="select-village-filter" class="filter-select">
+                <option value="all">Semua Desa Pasir Sakti</option>
+                <option value="Mulyo Sari">Desa Mulyo Sari (Utara — Abrasi Aktif)</option>
+                <option value="Purworejo">Desa Purworejo (Tengah — Silvofishery)</option>
+                <option value="Labuhan Ratu">Desa Labuhan Ratu (Selatan — Delta Sekampung)</option>
+              </select>
+            </div>
+
+            <!-- Filter Prioritas AHP -->
+            <div class="filter-box">
+              <label for="select-priority-filter"><i class="fa-solid fa-filter"></i> Filter Prioritas Rehabilitasi (P4):</label>
+              <select id="select-priority-filter" class="filter-select">
+                <option value="all">Semua Kategori (964 Grid)</option>
+                <option value="Tinggi">Prioritas Tinggi Saja (269 ha; Skor &ge; 0.65)</option>
+                <option value="Sedang">Prioritas Sedang (676 ha; 0.40 - 0.65)</option>
+                <option value="Rendah">Prioritas Rendah (19 ha; &lt; 0.40)</option>
+              </select>
+              <button type="button" id="btn-reset-filters" class="btn-action btn-outline btn-filter-reset">
+                <i class="fa-solid fa-rotate-left"></i> Reset Semua Filter &amp; Zoom
+              </button>
+            </div>
+
+            <!-- Basemap Selector -->
+            <div class="filter-box">
+              <label for="select-basemap"><i class="fa-solid fa-earth-asia"></i> Pilihan Peta Dasar (Basemap):</label>
+              <select id="select-basemap" class="filter-select">
+                <option value="Esri Light Gray">Esri Light Gray (Bersih/Terang)</option>
+                <option value="OpenStreetMap">OpenStreetMap Standard</option>
+                <option value="Esri World Imagery">Citra Satelit Esri (Resolusi Tinggi)</option>
+              </select>
+            </div>
+
+            <!-- Slider Opacity -->
+            <div class="filter-box">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem;">
+                <span>Transparansi Layer Analisis:</span>
+                <span id="val-opacity">75%</span>
+              </div>
+              <input type="range" id="slider-opacity" min="0.1" max="1.0" step="0.05" value="0.75" class="custom-slider">
+            </div>
+
+            <!-- TREE LAYER GROUPS -->
+            <!-- Group 1: Administrasi (P1) -->
+            <div class="layer-group">
+              <div class="group-title"><span>01. Batas Administrasi (P1)</span><i class="fa-solid fa-landmark"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="batasKec" checked>
+                  <span class="layer-color-pill" style="background: transparent; border-color: #0a3d62;"></span>
+                  Batas Kec. Pasir Sakti
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="batasDesa" checked>
+                  <span class="layer-color-pill" style="background: rgba(0, 139, 112, 0.2); border-color: #008b70;"></span>
+                  Batas Desa (8 Desa)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="batasAoi">
+                  <span class="layer-color-pill" style="background: #e2e8f0; border-color: #94a3b8;"></span>
+                  Kecamatan Sekitar (AOI 5 Kec.)
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 2: Mangrove & Kesehatan (P2) -->
+            <div class="layer-group">
+              <div class="group-title"><span>02. Kesehatan &amp; Tutupan (P2)</span><i class="fa-solid fa-tree"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="kesehatanP2" checked>
+                  <span class="layer-color-pill" style="background: linear-gradient(90deg, #1a9850 50%, #d73027 50%);"></span>
+                  P2: Kesehatan Tajuk (Sept 2026)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="mangroveEsa" checked>
+                  <span class="layer-color-pill" style="background: #00cf75;"></span>
+                  Masker Mangrove (ESA 2021)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="mangroveGmw">
+                  <span class="layer-color-pill" style="background: #1e6091;"></span>
+                  Pembanding (GMW 2020)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="tutupanLahan">
+                  <span class="layer-color-pill" style="background: #ffbb22;"></span>
+                  Tutupan Lahan 9 Kelas (~11 MB)
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 3: Indikator Kuantitatif & Pantai (P3, P5, P6) -->
+            <div class="layer-group">
+              <div class="group-title"><span>03. Pantai &amp; Indikator Desa (P3/P5/P6)</span><i class="fa-solid fa-water"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="transekEpr" checked>
+                  <span class="layer-color-pill" style="background: #ef8a62;"></span>
+                  P3: Transek EPR (102 Garis)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="p5Koroplet">
+                  <span class="layer-color-pill" style="background: #31a354;"></span>
+                  P5: Koroplet % Mangrove Sehat
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="p6SimbolKritis">
+                  <span class="layer-color-pill" style="background: #d95f0e; border-radius: 50%;"></span>
+                  P6: Simbol Luas Kritis (ha)
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 4: Prioritas Rehabilitasi KTH (P4) -->
+            <div class="layer-group">
+              <div class="group-title"><span>04. Prioritas Tanam KTH (P4)</span><i class="fa-solid fa-seedling"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="prioritasAhp" checked>
+                  <span class="layer-color-pill" style="background: #d7301f;"></span>
+                  P4: Grid Prioritas AHP (964 ha)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="poskoKth" checked>
+                  <span class="layer-color-pill" style="background: #f1c40f; border-radius: 50%;"></span>
+                  Posko KTH (Indikatif Literatur)
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 5: Data Dasar OSM -->
+            <div class="layer-group">
+              <div class="group-title"><span>05. Data Dasar OSM</span><i class="fa-solid fa-road"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="sungaiMuara" checked>
+                  <span class="layer-color-pill" style="background: #0984e3;"></span>
+                  Sungai Way Sekampung
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="jaringanJalan">
+                  <span class="layer-color-pill" style="background: #64748b;"></span>
+                  Jaringan Jalan OSM
+                </label>
+              </div>
+            </div>
+
+            <!-- Group 6: Layer Dinamis PostGIS (CRUD & Query) -->
+            <div class="layer-group">
+              <div class="group-title"><span>06. Data Lapangan (PostGIS)</span><i class="fa-solid fa-database"></i></div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="dbMonitoring" checked>
+                  <span class="layer-color-pill" style="background: #0ea5e9;"></span>
+                  Monitoring Mangrove (DB)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="dbPenanaman" checked>
+                  <span class="layer-color-pill" style="background: #16a34a;"></span>
+                  Penanaman KTH (DB)
+                </label>
+              </div>
+              <div class="layer-item">
+                <label class="layer-label">
+                  <input type="checkbox" class="layer-checkbox" data-layer="dbAbrasi" checked>
+                  <span class="layer-color-pill" style="background: #dc2626;"></span>
+                  Abrasi Lapangan (DB)
+                </label>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- MAP CANVAS CONTAINER -->
+        <main class="map-canvas-wrapper">
+          <div id="main-map"></div>
+
+          <!-- MAP LOADING PILL -->
+          <div id="map-loading-pill" class="map-loading-pill">
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            <span>Memuat layer geospasial...</span>
+          </div>
+
+          <!-- MAP PICK COORDINATE BANNER -->
+          <div id="map-pick-banner" class="map-pick-banner">
+            <i class="fa-solid fa-crosshairs"></i>
+            <span>Klik pada peta untuk memilih titik koordinat</span>
+            <button type="button" id="btn-cancel-pick">Batal</button>
+          </div>
+
+          <!-- FLOATING TOOLBAR -->
+          <div class="map-toolbar-left">
+            <button type="button" id="btn-reset-view" class="map-btn" title="Tampilkan seluruh Kec. Pasir Sakti">
+              <i class="fa-solid fa-expand"></i> Luas Kecamatan
+            </button>
+            <button type="button" id="btn-zoom-mangrove" class="map-btn" title="Fokus ke koridor pesisir & mangrove">
+              <i class="fa-solid fa-seedling"></i> Koridor Pesisir
+            </button>
+          </div>
+
+          <!-- FLOATING COORDINATE BAR -->
+          <div id="map-coords" class="map-coords-bar">
+            Lat: -5.54500, Lng: 105.79500 | EPSG:4326
+          </div>
+
+          <!-- FLOATING DYNAMIC LEGEND -->
+          <div id="map-legend-overlay" class="map-legend-overlay">
+            <div class="legend-header">
+              <span>LEGENDA PETA (P1–P6)</span>
+              <button type="button" id="btn-toggle-legend" class="legend-toggle-btn" title="Ciutkan / Buka Legenda">
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+            </div>
+
+            <div class="legend-body">
+              <div class="legend-section-title">P2: Kesehatan Tajuk (Sept 2026)</div>
+              <div class="legend-row"><span class="legend-box" style="background: #1a9850;"></span><span>Sehat (54,69 ha | 49,0%)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #fc8d59;"></span><span>Waspada (0,98 ha | 0,9%)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #d73027;"></span><span>Kritis (56,01 ha | 50,2%)</span></div>
+
+              <div class="legend-section-title">P4: Prioritas Tanam KTH (AHP)</div>
+              <div class="legend-row"><span class="legend-box" style="background: #d7301f; border: 1px solid #7f0000;"></span><span>Tinggi (&ge;0,65; 269 ha; 4.444/ha)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #fdcc8a; border: 1px solid #e6550d;"></span><span>Sedang (0,40–0,65; 676 ha; 2.222/ha)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #fef0d9; border: 1px solid #bdbdbd;"></span><span>Rendah (&lt;0,40; 19 ha; 0 btg)</span></div>
+
+              <div class="legend-section-title">P3: Laju Pantai DSAS (EPR)</div>
+              <div class="legend-row"><span class="legend-box" style="background: #b2182b;"></span><span>Abrasi Berat (&lt; -5,0 m/thn)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #ef8a62;"></span><span>Abrasi Sedang (-5,0 s.d. -1,5)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #fddbc7;"></span><span>Abrasi Ringan / Segmen Tengah (-0,50*)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #67a9cf;"></span><span>Akresi Sedang (+1,5 s.d. +5,0)</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #2166ac;"></span><span>Akresi Berat (&gt; +5,0 m/thn)</span></div>
+
+              <div class="legend-section-title">P5 (% Sehat) &amp; P6 (Kritis ha)</div>
+              <div class="legend-row"><span class="legend-box" style="background: #006d2c;"></span><span>P5: Koroplet 5 Kelas Natural Breaks</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #d95f0e; border-radius: 50%;"></span><span>P6: Simbol Proporsional Kritis</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #f1c40f; border-radius: 50%;"></span><span>Posko KTH (Indikatif Literatur)</span></div>
+
+              <div class="legend-section-title">Data Dinamis PostGIS (CRUD)</div>
+              <div class="legend-row"><span class="legend-box" style="background: #0ea5e9;"></span><span>Monitoring Mangrove Lapangan</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #16a34a;"></span><span>Penanaman Bibit KTH</span></div>
+              <div class="legend-row"><span class="legend-box" style="background: #dc2626;"></span><span>Pengamatan Abrasi / Kerusakan</span></div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- WORKSPACE DINAMIS: CRUD POSTGRESQL/POSTGIS & QUERY SPASIAL -->
+      <div class="workspace-section">
+        <div class="workspace-header">
+          <div class="workspace-tabs">
+            <button type="button" class="workspace-tab-btn active" data-wtab="wtab-crud">
+              <i class="fa-solid fa-pen-to-square"></i> Data Monitoring &amp; Tanam Lapangan (CRUD)
+            </button>
+            <button type="button" class="workspace-tab-btn" data-wtab="wtab-spatial">
+              <i class="fa-solid fa-magnifying-glass-location"></i> Analisis dan Query Spasial (PostGIS)
+            </button>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <span id="db-connection-badge" class="badge-tag badge-warning"><i class="fa-solid fa-spinner fa-spin"></i> Memeriksa PostGIS...</span>
+            <span id="auth-status-badge" class="badge-tag badge-warning"><i class="fa-solid fa-lock"></i> Read-Only</span>
+            <button type="button" id="btn-auth-toggle" class="btn-action btn-primary" style="flex:0 0 auto; padding:0.35rem 0.7rem;">
+              <i class="fa-solid fa-key"></i> Login Operator
+            </button>
+          </div>
+        </div>
+
+        <div id="db-offline-alert" class="callout-warning" style="display:none; margin-bottom:1rem; margin-top:0;">
+          <i class="fa-solid fa-circle-info"></i> <b>Koneksi Database Supabase PostGIS Belum Aktif:</b> <span class="db-alert-msg">Atur <code>DATABASE_URL</code> (Supabase Transaction Pooler) di file <code>.env</code> atau Vercel Dashboard lalu jalankan <code>npm run db:import</code> agar operasi CRUD persisten dan query PostGIS dapat berjalan penuh.</span>
+        </div>
+
+        <!-- PANE 1: CRUD DATA MONITORING, PENANAMAN, & ABRASI -->
+        <div id="wtab-crud" class="workspace-pane">
+          <div class="crud-grid">
+            <!-- FORM TAMBAH / EDIT -->
+            <div class="crud-form-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                <h4 id="crud-form-mode" style="color:var(--secondary); font-size:0.92rem;">Tambah Data Baru ke PostGIS</h4>
+                <button type="button" id="btn-crud-cancel-edit" class="btn-action btn-outline" style="display:none; flex:0 0 auto; padding:0.2rem 0.5rem;">Batal Edit</button>
+              </div>
+
+              <form id="crud-form">
+                <div class="form-field">
+                  <label for="crud-type-select">Jenis Data Lapangan *</label>
+                  <select id="crud-type-select" class="form-input">
+                    <option value="monitoring">1. Monitoring Kesehatan Mangrove</option>
+                    <option value="penanaman">2. Kegiatan Penanaman Bibit KTH</option>
+                    <option value="abrasi">3. Pengamatan Abrasi / Kerusakan</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label id="crud-title-label" for="crud-nama">Nama Lokasi Pengamatan *</label>
+                  <input type="text" id="crud-nama" class="form-input" placeholder="Mis. Pematang Tambak Blok B" required>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="crud-desa">Desa Wilayah *</label>
+                    <select id="crud-desa" class="form-input" required>
+                      <option value="Mulyo Sari">Mulyo Sari (Utara)</option>
+                      <option value="Purworejo">Purworejo (Tengah)</option>
+                      <option value="Labuhan Ratu">Labuhan Ratu (Selatan)</option>
+                      <option value="Pasir Sakti">Pasir Sakti</option>
+                      <option value="Mekar Sari">Mekar Sari</option>
+                      <option value="Rejo Mulyo">Rejo Mulyo</option>
+                      <option value="Kedung Ringin">Kedung Ringin</option>
+                      <option value="Sumur Kucing">Sumur Kucing</option>
+                      <option value="Koridor Pesisir (Luar Batas Darat)">Koridor Pesisir</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label id="crud-date-label" for="crud-tanggal">Tanggal Monitoring *</label>
+                    <input type="date" id="crud-tanggal" class="form-input" required>
+                  </div>
+                </div>
+
+                <!-- Field khusus MONITORING -->
+                <div class="form-row-2 crud-type-fields" data-for="monitoring">
+                  <div class="form-field">
+                    <label for="crud-kondisi-mangrove">Kondisi Mangrove *</label>
+                    <select id="crud-kondisi-mangrove" class="form-input">
+                      <option value="Sehat">Sehat</option>
+                      <option value="Waspada">Waspada</option>
+                      <option value="Kritis">Kritis</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="crud-nilai-ndvi">Nilai NDVI (Opsional)</label>
+                    <input type="number" step="0.001" min="-1" max="1" id="crud-nilai-ndvi" class="form-input" placeholder="-1.0 s.d. 1.0">
+                  </div>
+                </div>
+
+                <!-- Field khusus PENANAMAN -->
+                <div class="form-row-2 crud-type-fields" data-for="penanaman" style="display:none;">
+                  <div class="form-field">
+                    <label for="crud-jenis-mangrove">Jenis Mangrove *</label>
+                    <input type="text" id="crud-jenis-mangrove" class="form-input" value="Rhizophora apiculata">
+                  </div>
+                  <div class="form-field">
+                    <label for="crud-jumlah-bibit">Jumlah Bibit (btg) *</label>
+                    <input type="number" min="1" max="5000000" id="crud-jumlah-bibit" class="form-input" placeholder="Mis. 500">
+                  </div>
+                  <div class="form-field" style="grid-column: 1 / -1;">
+                    <label for="crud-kondisi-penanaman">Status / Kondisi Tanam *</label>
+                    <select id="crud-kondisi-penanaman" class="form-input">
+                      <option value="Baru Tanam">Baru Tanam</option>
+                      <option value="Tumbuh Baik">Tumbuh Baik</option>
+                      <option value="Perlu Penyulaman">Perlu Penyulaman</option>
+                      <option value="Terdampak Abrasi">Terdampak Abrasi</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Field khusus ABRASI -->
+                <div class="form-row-2 crud-type-fields" data-for="abrasi" style="display:none;">
+                  <div class="form-field">
+                    <label for="crud-jenis-perubahan">Jenis Perubahan *</label>
+                    <select id="crud-jenis-perubahan" class="form-input">
+                      <option value="Abrasi">Abrasi</option>
+                      <option value="Akresi">Akresi</option>
+                      <option value="Stabil">Stabil</option>
+                      <option value="Kerusakan Tajuk">Kerusakan Tajuk</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="crud-tingkat-perubahan">Tingkat Keparahan *</label>
+                    <select id="crud-tingkat-perubahan" class="form-input">
+                      <option value="Ringan">Ringan</option>
+                      <option value="Sedang">Sedang</option>
+                      <option value="Berat">Berat</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Koordinat + Klik Peta -->
+                <div class="form-field">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.25rem;">
+                    <label style="margin:0;">Koordinat Titik (WGS 84 / EPSG:4326) *</label>
+                    <button type="button" id="btn-crud-pick-map" class="btn-action btn-outline" style="flex:0 0 auto; padding:0.2rem 0.55rem; font-size:0.72rem; color:var(--primary); border-color:var(--primary);">
+                      <i class="fa-solid fa-location-crosshairs"></i> Pilih Titik di Peta
+                    </button>
+                  </div>
+                  <div class="form-row-2">
+                    <input type="number" step="0.000001" id="crud-lat" class="form-input" placeholder="Lat (-5.54xxx)" required>
+                    <input type="number" step="0.000001" id="crud-lon" class="form-input" placeholder="Lng (105.81xxx)" required>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="crud-status-verif">Status Verifikasi Data</label>
+                  <select id="crud-status-verif" class="form-input">
+                    <option value="perlu_verifikasi_lapangan">Perlu Verifikasi Lapangan</option>
+                    <option value="terverifikasi_lapangan">Terverifikasi Survei GPS</option>
+                    <option value="indikatif_belum_verifikasi">Indikatif / Belum Terverifikasi</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="crud-catatan">Catatan Lapangan</label>
+                  <textarea id="crud-catatan" rows="2" class="form-textarea" placeholder="Keterangan tambahan atau metode pengamatan..."></textarea>
+                </div>
+
+                <button type="submit" id="btn-crud-submit" class="btn-action btn-primary" style="width:100%; padding:0.6rem;">
+                  <i class="fa-solid fa-plus"></i> Simpan ke PostGIS (POST)
+                </button>
+              </form>
+            </div>
+
+            <!-- TABEL DATA TERSIMPAN -->
+            <div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem; align-items:center;">
+                <select id="crud-filter-desa" class="filter-select" style="max-width:200px;">
+                  <option value="all">Semua Desa</option>
+                  <option value="Mulyo Sari">Mulyo Sari</option>
+                  <option value="Purworejo">Purworejo</option>
+                  <option value="Labuhan Ratu">Labuhan Ratu</option>
+                  <option value="Pasir Sakti">Pasir Sakti</option>
+                </select>
+                <input type="text" id="crud-search-input" class="form-input" style="max-width:240px;" placeholder="Cari nama lokasi, jenis, catatan...">
+                <button type="button" id="btn-crud-search" class="btn-action btn-outline" style="flex:0 0 auto;">
+                  <i class="fa-solid fa-magnifying-glass"></i> Cari
+                </button>
+              </div>
+
+              <div class="table-responsive" style="max-height:430px; overflow-y:auto; border:1px solid var(--border-color); border-radius:var(--radius-md);">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Nama Lokasi / Kegiatan</th>
+                      <th>Desa</th>
+                      <th>Detail</th>
+                      <th>Tanggal</th>
+                      <th>Koordinat (Lat, Lng)</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="crud-table-body">
+                    <!-- Diisi via crud_panel.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: ANALISIS & QUERY SPASIAL POSTGIS -->
+        <div id="wtab-spatial" class="workspace-pane" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">
+              Seluruh query di bawah dieksekusi langsung di <b>PostgreSQL + PostGIS</b> (proyeksi metrik <code>EPSG:32748</code> untuk buffer, jarak meter, &amp; luas hektare).
+            </p>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <span id="sq-loading" class="badge-tag badge-info" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Menghitung di PostGIS...</span>
+              <button type="button" id="btn-sq-clear-map" class="btn-action btn-outline" style="flex:0 0 auto;">
+                <i class="fa-solid fa-eraser"></i> Bersihkan Sorotan Peta
+              </button>
+            </div>
+          </div>
+
+          <div class="sq-controls-grid">
+            <!-- QUERY 1: RADIUS / BUFFER -->
+            <div class="sq-box">
+              <h4><i class="fa-solid fa-circle-dot" style="color:#7c3aed;"></i> 1. Analisis Radius Lokasi (<code>ST_DWithin</code> + <code>ST_Buffer</code>)</h4>
+              <div class="form-row-2" style="margin-bottom:0.5rem;">
+                <input type="number" step="0.000001" id="sq-lat" class="form-input" value="-5.510500" placeholder="Lat">
+                <input type="number" step="0.000001" id="sq-lon" class="form-input" value="105.816500" placeholder="Lng">
+              </div>
+              <div class="form-field">
+                <label for="sq-radius-m">Radius Pencarian (Meter, EPSG:32748)</label>
+                <input type="number" min="50" max="10000" step="50" id="sq-radius-m" class="form-input" value="1000">
+              </div>
+              <div style="display:flex; gap:0.45rem;">
+                <button type="button" id="btn-sq-pick-radius" class="btn-action btn-outline">
+                  <i class="fa-solid fa-crosshairs"></i> Klik Titik Peta
+                </button>
+                <button type="button" id="btn-sq-run-buffer" class="btn-action btn-primary">
+                  <i class="fa-solid fa-play"></i> Jalankan Buffer
+                </button>
+              </div>
+            </div>
+
+            <!-- QUERY 2 & 3: PRIORITAS PER DESA & POINT-IN-POLYGON -->
+            <div class="sq-box">
+              <h4><i class="fa-solid fa-draw-polygon" style="color:#0284c7;"></i> 2 &amp; 3. Analisis Spasial &amp; Point-in-Polygon Wilayah</h4>
+              <div class="form-field">
+                <label for="sq-desa-select">Pilih Poligon Wilayah Desa (<code>batas_desa</code>)</label>
+                <select id="sq-desa-select" class="form-input">
+                  <option value="all">Semua Desa (Ringkasan Unik Bebas Duplikasi)</option>
+                  <option value="Mulyo Sari">Mulyo Sari (Utara)</option>
+                  <option value="Purworejo">Purworejo (Tengah)</option>
+                  <option value="Labuhan Ratu">Labuhan Ratu (Selatan)</option>
+                  <option value="Pasir Sakti">Pasir Sakti</option>
+                  <option value="Mekar Sari">Mekar Sari</option>
+                  <option value="Rejo Mulyo">Rejo Mulyo</option>
+                  <option value="Kedung Ringin">Kedung Ringin</option>
+                  <option value="Sumur Kucing">Sumur Kucing</option>
+                </select>
+              </div>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button type="button" id="btn-sq-run-village" class="btn-action btn-primary">
+                  <i class="fa-solid fa-chart-bar"></i> Prioritas Desa (<code>ST_Intersects</code>)
+                </button>
+                <button type="button" id="btn-sq-run-pip" class="btn-action btn-outline" style="color:var(--secondary); border-color:var(--secondary);">
+                  <i class="fa-solid fa-location-dot"></i> Cari Titik dalam Wilayah (<code>ST_Covers</code>)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- OUTPUT AREA QUERY SPASIAL -->
+          <div id="sq-output-area" style="padding:0.75rem; background:var(--bg-main); border:1px dashed var(--border-color); border-radius:var(--radius-md); font-size:0.82rem; color:var(--text-muted);">
+            Pilih salah satu operasi query spasial di atas untuk melihat hasil hitungan geometri PostGIS, tabel statistik, grafik, serta visualisasinya di peta Leaflet.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------
+         TAB 3: ANALISIS & METODOLOGI (TERMASUK AHP SIMULATOR INTERAKTIF)
+         -------------------------------------------------------------------- -->
+    <section id="tab-analysis" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Metodologi &amp; Analisis Spasial Komprehensif</h2>
+          <p class="section-subtitle">Evaluasi pemodelan geospasial, formula matematis, dan simulator interaktif Decision Support System (AHP).</p>
+        </div>
+      </div>
+
+      <!-- SUBTAB BUTTONS -->
+      <div class="subtab-bar">
+        <button type="button" class="nav-link active subtab-btn" data-subtab="subtab-ahp"><i class="fa-solid fa-sliders"></i> Simulator Interaktif DSS AHP</button>
+        <button type="button" class="nav-link subtab-btn" data-subtab="subtab-tutupan"><i class="fa-solid fa-chart-pie"></i> Neraca Tutupan Lahan</button>
+        <button type="button" class="nav-link subtab-btn" data-subtab="subtab-ndvi"><i class="fa-solid fa-leaf"></i> Dinamika Tajuk NDVI &amp; P2</button>
+        <button type="button" class="nav-link subtab-btn" data-subtab="subtab-pantai"><i class="fa-solid fa-water"></i> Garis Pantai &amp; DSAS (P3)</button>
+      </div>
+
+      <!-- SUBTAB CONTENT 1: AHP INTERACTIVE SIMULATOR -->
+      <div id="subtab-ahp" class="subtab-content">
+        <div class="ahp-simulator-wrapper">
+          <!-- LEFT SLIDERS & FORMULAS -->
+          <div class="simulator-controls">
+            <h3 class="card-title">
+              <span><i class="fa-solid fa-sliders"></i> Bobot Kriteria AHP Saaty</span>
+              <button type="button" id="btn-reset-ahp" class="btn-action btn-outline" style="flex: 0 0 auto; font-size: 0.72rem; padding: 0.25rem 0.6rem;">
+                <i class="fa-solid fa-rotate-left"></i> Reset Saaty
+              </button>
+            </h3>
+
+            <!-- Skenario Cepat dari ahp_skenario_evaluasi.csv -->
+            <div style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem;">Skenario Uji Sensitivitas Resmi:</div>
+            <div class="scenario-chips">
+              <button type="button" class="scenario-chip active" data-preset="baseline">Baseline Saaty (269 ha)</button>
+              <button type="button" class="scenario-chip" data-preset="abrasi">Fokus Abrasi (235 ha)</button>
+              <button type="button" class="scenario-chip" data-preset="restorasi">Restorasi Kritis (335 ha)</button>
+              <button type="button" class="scenario-chip" data-preset="akses">Akses KTH (147 ha)</button>
+            </div>
+
+            <p style="font-size: 0.775rem; color: var(--text-muted); margin-bottom: 1rem;">
+              Geser slider kriteria di bawah ini. Bobot dinormalisasi otomatis ke 100% dan skor kesesuaian pada <b>964 grid sel (1 ha)</b> dihitung ulang secara <i>real-time</i>.
+            </p>
+
+            <!-- Slider K1 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K1: Kerentanan Kesehatan Tajuk (NDVI)</span>
+                <span id="val-k1" class="slider-value">28.78%</span>
+              </div>
+              <input type="range" id="slider-k1" min="0" max="60" step="0.1" value="28.78" class="custom-slider">
+            </div>
+
+            <!-- Slider K2 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K2: Ancaman Laju Abrasi Garis Pantai (EPR)</span>
+                <span id="val-k2" class="slider-value">28.78%</span>
+              </div>
+              <input type="range" id="slider-k2" min="0" max="60" step="0.1" value="28.78" class="custom-slider">
+            </div>
+
+            <!-- Slider K3 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K3: Kedekatan Garis Pantai Terabrasi</span>
+                <span id="val-k3" class="slider-value">17.04%</span>
+              </div>
+              <input type="range" id="slider-k3" min="0" max="45" step="0.1" value="17.04" class="custom-slider">
+            </div>
+
+            <!-- Slider K4 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K4: Kedekatan Muara Way Sekampung</span>
+                <span id="val-k4" class="slider-value">9.78%</span>
+              </div>
+              <input type="range" id="slider-k4" min="0" max="40" step="0.1" value="9.78" class="custom-slider">
+            </div>
+
+            <!-- Slider K5 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K5: Zonasi Elevasi Pasang Surut (DEM)</span>
+                <span id="val-k5" class="slider-value">9.78%</span>
+              </div>
+              <input type="range" id="slider-k5" min="0" max="35" step="0.1" value="9.78" class="custom-slider">
+            </div>
+
+            <!-- Slider K6 -->
+            <div class="criteria-slider-group">
+              <div class="slider-label-row">
+                <span>K6: Aksesibilitas Jalan &amp; Posko KTH</span>
+                <span id="val-k6" class="slider-value">5.85%</span>
+              </div>
+              <input type="range" id="slider-k6" min="0" max="35" step="0.1" value="5.85" class="custom-slider">
+            </div>
+
+            <!-- SUMMARY BOX -->
+            <div class="ahp-summary-box">
+              <div style="font-weight: 700; color: var(--primary-dark); font-size: 0.85rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.25rem;">
+                <span>Hasil Simulasi Responsif:</span>
+                <span class="badge-tag badge-success">CR = 0,0065 &le; 0,10</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.82rem;">
+                <div>Prioritas Tinggi: <b id="sim-luas-tinggi" style="color: #d7301f;">269 ha</b></div>
+                <div>Prioritas Sedang: <b id="sim-luas-sedang" style="color: #d95f0e;">676 ha</b></div>
+                <div>Prioritas Rendah: <b id="sim-luas-rendah" style="color: #64748b;">19 ha</b></div>
+                <div>Total Bibit*: <b id="sim-total-bibit" style="color: var(--primary);">2.697.508 bibit</b></div>
+              </div>
+              <div id="sim-desa-breakdown" style="margin-top: 0.55rem; padding-top: 0.45rem; border-top: 1px dashed var(--primary-border); font-size: 0.74rem; color: var(--secondary); font-weight: 600;">
+                Sebaran Tinggi — Mulyo Sari: 244 ha | Labuhan Ratu: 19 ha | Purworejo: 6 ha
+              </div>
+            </div>
+
+            <div class="callout-info" style="font-size: 0.74rem;">
+              <i class="fa-solid fa-circle-info" style="margin-right: 0.3rem;"></i>
+              <b>Catatan Teknis Silvofishery (Tahap 4):</b> <span id="ahp-catatan-silvofishery">Kebutuhan bibit merupakan estimasi batas atas berbasis luasan dan asumsi kerapatan tanam (4.444 btg/ha untuk Tinggi; 2.222 btg/ha untuk Sedang). Pada tambak aktif, penanaman perlu mempertimbangkan sistem silvofishery (20%–30% pematang).</span>
+            </div>
+          </div>
+
+          <!-- RIGHT SIMULATOR MAP -->
+          <div class="content-card" style="display: flex; flex-direction: column;">
+            <h3 class="card-title">
+              <span><i class="fa-solid fa-map-location"></i> Respon Spasial Grid Kesesuaian (964 Grid &times; 1 Hektar)</span>
+              <span class="badge-tag badge-info">Interaktif Real-Time</span>
+            </h3>
+            <div style="flex: 1; min-height: 500px; border-radius: var(--radius-md); overflow: hidden; position: relative;">
+              <div id="simulator-map" style="width: 100%; height: 100%;"></div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.55rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+              <span><i class="fa-solid fa-square" style="color: #d7301f;"></i> Prioritas Tinggi (&ge; 0,65; 1.195.436 btg)</span>
+              <span><i class="fa-solid fa-square" style="color: #fdcc8a;"></i> Prioritas Sedang (0,40–0,65; 1.502.072 btg)</span>
+              <span><i class="fa-solid fa-square" style="color: #fef0d9;"></i> Prioritas Rendah (&lt; 0,40; 0 btg / monitoring alami)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB CONTENT 2: TUTUPAN LAHAN -->
+      <div id="subtab-tutupan" class="subtab-content" style="display: none;">
+        <div class="content-card">
+          <h3 class="card-title"><i class="fa-solid fa-table-list"></i> Neraca Tutupan Lahan Kecamatan Pasir Sakti (ESA WorldCover 2021 v200)</h3>
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Kode Kelas</th>
+                  <th>Nama Kelas Spektral</th>
+                  <th>Kategori</th>
+                  <th>Luas (Hektar)</th>
+                  <th>Persentase (%)</th>
+                  <th>Keterangan Metodologis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><b>40</b></td><td>Lahan Pertanian / Tegalan</td><td>Budidaya</td><td>3.974,48</td><td>32,56%</td><td>Didominasi persawahan dan tegalan di desa-desa pedalaman (Rejo Mulyo, Pasir Sakti).</td></tr>
+                <tr><td><b>10</b></td><td>Hutan Darat / Pepohonan</td><td>Vegetasi</td><td>2.731,70</td><td>22,38%</td><td>Kebun campuran darat, pohon sengon/kelapa di bagian tengah dan barat kecamatan.</td></tr>
+                <tr><td><b>80</b></td><td>Perairan &amp; Tambak Pesisir</td><td>Perairan / Tambak</td><td>2.249,37</td><td>18,43%</td><td>Mencakup tambak udang/bandeng budidaya dan perairan pesisir pasang surut.</td></tr>
+                <tr><td><b>90</b></td><td>Rawa / Lahan Basah</td><td>Lahan Basah</td><td>1.668,75</td><td>13,67%</td><td>Lahan basah musiman di sekitar bantaran dan delta muara Way Sekampung.</td></tr>
+                <tr><td><b>30</b></td><td>Padang Rumput</td><td>Vegetasi Alami</td><td>834,78</td><td>6,84%</td><td>Lahan gembala terbuka dan vegetasi penutup tanah alami.</td></tr>
+                <tr><td><b>50</b></td><td>Permukiman &amp; Bangunan</td><td>Terbangun</td><td>616,34</td><td>5,05%</td><td>Pusat desa, permukiman nelayan pesisir, dan infrastruktur jalan.</td></tr>
+                <tr><td><b>95</b></td><td>Hutan Mangrove</td><td>Mangrove</td><td>111,82</td><td>0,92%</td><td>Kanopi pohon mangrove berkayu padat (grid raster 111,68 ha: Labuhan Ratu 53,85 ha, Purworejo 30,65 ha, Mulyo Sari 27,18 ha).</td></tr>
+                <tr><td><b>60</b></td><td>Lahan Terbuka</td><td>Lahan Terbuka</td><td>18,19</td><td>0,15%</td><td>Pematang baru dan tanah belum bervegetasi.</td></tr>
+                <tr><td><b>20</b></td><td>Semak Belukar</td><td>Vegetasi</td><td>0,64</td><td>0,01%</td><td>Vegetasi semak kerdil tersebar minor.</td></tr>
+                <tr style="background-color: #f1f5f9; font-weight: bold;">
+                  <td colspan="3">TOTAL KECAMATAN PASIR SAKTI</td>
+                  <td>12.206,08</td>
+                  <td>100,00%</td>
+                  <td>Vektorisasi 11.217 poligon tervalidasi geometri EPSG:32748.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB CONTENT 3: NDVI BULANAN & KLASIFIKASI P2 -->
+      <div id="subtab-ndvi" class="subtab-content" style="display: none;">
+        <div class="content-card">
+          <h3 class="card-title"><i class="fa-solid fa-leaf"></i> Deret Waktu Kualitas Pengamatan &amp; Kesehatan Tajuk (Sentinel-2 NDVI 2026)</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Evaluasi deret waktu 10-meter Sentinel-2 L2A komposit bulanan pada kawasan mangrove Kecamatan Pasir Sakti (Area Referensi: 111,68 ha / 11.168 piksel).
+          </p>
+
+          <div class="callout-info" style="margin-top: 0; margin-bottom: 1rem;">
+            <b>Ringkasan Klasifikasi P2 QGIS September 2026 (<code>s2_kesehatan_2026-09.tif</code> dengan aturan penalti &Delta;NDVI &le; -0,15):</b><br>
+            <b>Sehat:</b> 54,69 ha (48,97%) &bull; <b>Waspada:</b> 0,98 ha (0,88%) &bull; <b>Kritis:</b> 56,01 ha (50,15%).<br>
+            <i>Catatan: Klasifikasi ini merupakan proksi kerapatan tajuk spektral (canopy density proxy), bukan diagnosis patologis kematian biologis pohon mangrove.</i>
+          </div>
+
+          <div class="table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Periode</th>
+                  <th>Cakupan Bebas Awan</th>
+                  <th>Status Kualitas Data</th>
+                  <th>Luas Sehat (ha)</th>
+                  <th>Luas Waspada (ha)</th>
+                  <th>Luas Kritis (ha)</th>
+                  <th>Keterangan Metodologis &amp; Kualitas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Maret 2026</b></td>
+                  <td>19,60% (21,89 ha)</td>
+                  <td><span class="badge-tag badge-danger">Rendah</span></td>
+                  <td>18,76</td><td>1,01</td><td>2,12</td>
+                  <td>Tutupan awan kumulus pesisir mencapai 80,4% dan over-koreksi radiometrik.</td>
+                </tr>
+                <tr>
+                  <td><b>April 2026</b></td>
+                  <td>21,17% (23,64 ha)</td>
+                  <td><span class="badge-tag badge-danger">Rendah</span></td>
+                  <td>18,97</td><td>1,05</td><td>3,62</td>
+                  <td>Tutupan awan kumulus pesisir mencapai 78,8% dan over-koreksi radiometrik.</td>
+                </tr>
+                <tr>
+                  <td><b>Mei 2026</b></td>
+                  <td>14,82% (16,55 ha)</td>
+                  <td><span class="badge-tag badge-danger">Rendah</span></td>
+                  <td>9,71</td><td>0,44</td><td>6,40</td>
+                  <td>Tutupan awan pesisir mencapai 85,2% dan bertepatan pasang purnama (spring tide).</td>
+                </tr>
+                <tr>
+                  <td><b>Juni 2026</b></td>
+                  <td>57,27% (63,96 ha)</td>
+                  <td><span class="badge-tag badge-warning">Terbatas</span></td>
+                  <td>55,16</td><td>1,79</td><td>7,01</td>
+                  <td>Kondisi cerah meningkat; namun 57,6% kanopi lebat terpotong clipping radiometrik.</td>
+                </tr>
+                <tr>
+                  <td><b>Juli 2026</b></td>
+                  <td>69,99% (78,16 ha)</td>
+                  <td><span class="badge-tag badge-warning">Terbatas</span></td>
+                  <td>67,36</td><td>1,40</td><td>9,40</td>
+                  <td>Cakupan cerah 69,99%, namun 81,6% kanopi mengalami over-koreksi radiometrik.</td>
+                </tr>
+                <tr>
+                  <td><b>Agustus 2026</b></td>
+                  <td>83,66% (93,43 ha)</td>
+                  <td><span class="badge-tag badge-warning">Terbatas</span></td>
+                  <td>81,61</td><td>1,95</td><td>9,87</td>
+                  <td>Cakupan cerah 83,66%, namun 75,7% kanopi memiliki Red negatif akibat over-subtraction.</td>
+                </tr>
+                <tr style="background-color: #f0fdf4; font-weight: bold;">
+                  <td><b>September 2026</b></td>
+                  <td>100,00% (111,68 ha)</td>
+                  <td><span class="badge-tag badge-success">Baseline awal</span></td>
+                  <td>83,35*</td><td>7,31*</td><td>21,02*</td>
+                  <td>Cakupan bebas awan 100%, 89,09% piksel berada dalam rentang (-1,1) dengan median 0,8597. (*Distribusi NDVI tunggal; P2 terklasifikasi tren = 54,69 / 0,98 / 56,01 ha).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout-warning" style="margin-top: 1rem;">
+            <i class="fa-solid fa-triangle-exclamation" style="margin-right: 0.35rem;"></i>
+            <b>Peringatan Metodologis:</b> Maret–Agustus 2026 memiliki keterbatasan kualitas pengamatan dan radiometrik. Perbandingan antarbulan belum dapat digunakan untuk menyimpulkan tren kesehatan mangrove. September 2026 digunakan sebagai baseline awal, bukan validasi kesehatan lapangan.
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBTAB CONTENT 4: GARIS PANTAI DSAS (SINKRON TAHAP 4) -->
+      <div id="subtab-pantai" class="subtab-content" style="display: none;">
+        <div class="content-card">
+          <h3 class="card-title"><i class="fa-solid fa-water"></i> Analisis Perubahan Garis Pantai Digital Shoreline Analysis System (DSAS — P3)</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            Mengadopsi metodologi penelitian <b>Angelina et al. (2025)</b> Jurnal Hidrografi Indonesia. Pengukuran dilakukan dengan <b>102 transek ortogonal</b> sepanjang <b>10,24 km</b> pantai Pasir Sakti interval 100 meter (panjang transek 1.200 m).
+          </p>
+          <div class="grid-2">
+            <div>
+              <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="fa-solid fa-calculator"></i> Formula Matematis DSAS:</h4>
+              <ul style="font-size: 0.825rem; line-height: 1.8; color: var(--text-main); padding-left: 1.25rem;">
+                <li><b>Net Shoreline Movement (NSM):</b> Jarak pergeseran total garis pantai antara baseline awal dan posisi terbaru (meter).<br><code>NSM = Jarak_2026 - Jarak_2021</code></li>
+                <li><b>End Point Rate (EPR):</b> Laju pergeseran tahunan garis pantai (meter/tahun).<br><code>EPR = NSM / &Delta;Waktu (5 Tahun)</code></li>
+                <li><b>Klasifikasi 7 Kelas:</b> Abrasi Berat (&lt; -5,0 m/thn), Abrasi Sedang (-5,0 s.d. -1,5), Abrasi Ringan (-1,5 s.d. -0,3), Stabil (-0,3 s.d. +0,3), Akresi Ringan (+0,3 s.d. +1,5), Akresi Sedang (+1,5 s.d. +5,0), Akresi Berat (&gt; +5,0).</li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="color: var(--secondary); margin-bottom: 0.5rem;"><i class="fa-solid fa-compass"></i> Temuan Dinamika per Segmen (Utara ke Selatan — Tahap 4):</h4>
+              <ul style="font-size: 0.825rem; line-height: 1.8; color: var(--text-main); padding-left: 1.25rem;">
+                <li><b>Desa Mulyo Sari (Utara — 19 Transek):</b> EPR rata-rata <code>-3,23 m/thn</code> (Abrasi Aktif). Kemunduran garis pantai hingga 16,15 meter dalam 5 tahun, mengikis pematang tambak pesisir utara.</li>
+                <li><b>Segmen Tengah (58 Transek — Atribut "Luar Pasir Sakti"):</b> Nilai indikatif <code>-0,50 m/thn</code> dengan status <span class="badge-tag badge-warning">Belum Terverifikasi Lapangan</span>. Disebabkan batas poligon darat COD-AB Desa Purworejo berjarak 318,9–639,9 m dari garis pantai OSM serta belum tersedianya delineasi pantai multitemporal empiris terkoreksi pasut.</li>
+                <li><b>Desa Labuhan Ratu (Selatan — 25 Transek):</b> EPR rata-rata <code>+3,59 m/thn</code> (Akresi Sedimen). Akumulasi sedimen dari muara Sungai Way Sekampung membentuk lidah delta baru.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout-warning">
+            <i class="fa-solid fa-triangle-exclamation" style="margin-right: 0.35rem;"></i>
+            <b>Transparansi Data (Tahap 4):</b> <span id="dsas-catatan-metodologi">58 transek pada segmen tengah berstatus Belum Terverifikasi Lapangan (Indikatif) karena batas administrasi darat berjarak 300-600 m dari garis pantai acuan. Perhitungan multitemporal definitif memerlukan data garis pantai pasang surut multitemporal.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------
+         TAB 4: KATALOG & UNDUH PETA KARTOGRAFI
+         -------------------------------------------------------------------- -->
+    <section id="tab-metadata" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Katalog Data Spasial &amp; Unduh Peta Cetak</h2>
+          <p class="section-subtitle">Akses langsung ke seluruh produk kartografi beresolusi 300 dpi (A4 Landscape: 3507 &times; 2480 px) dan katalog metadata resmi. Klik gambar untuk pratinjau ukuran penuh.</p>
+        </div>
+      </div>
+
+      <!-- GALLERY DOWNLOAD PETA P1-P6 -->
+      <h3 class="card-title" style="margin-bottom: 1rem;"><i class="fa-solid fa-images"></i> Produk Peta Kartografi Standar QGIS (Outputs 300 DPI)</h3>
+      <div class="gallery-grid" style="margin-bottom: 2rem;">
+        <!-- P1 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P1_Peta_Lokasi_Referensi.png" alt="P1 Peta Lokasi">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P1: Peta Lokasi &amp; Referensi Wilayah</div>
+            <div class="gallery-desc">Batas wilayah Pasir Sakti, 8 desa, jaringan jalan, muara Way Sekampung, dan inset Provinsi Lampung.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P1_Peta_Lokasi_Referensi.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P1_Peta_Lokasi_Referensi.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P2 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P2_Peta_Kesehatan_Mangrove.png" alt="P2 Peta Kesehatan">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P2: Peta Kondisi Kesehatan Tajuk NDVI</div>
+            <div class="gallery-desc">Klasifikasi September 2026 (Sehat 54,7 ha, Waspada 1,0 ha, Kritis 56,0 ha) dengan klausul proksi kerapatan tajuk spektral.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P2_Peta_Kesehatan_Mangrove.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P2_Peta_Kesehatan_Mangrove.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P3 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P3_Peta_Dinamika_Garis_Pantai_DSAS.png" alt="P3 Peta Garis Pantai">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P3: Peta Dinamika Garis Pantai (DSAS EPR)</div>
+            <div class="gallery-desc">102 transek (10,24 km): Labuhan Ratu Selatan (+3,59 m/thn), Mulyo Sari Utara (-3,23 m/thn), Segmen Tengah belum terverifikasi.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P3_Peta_Dinamika_Garis_Pantai_DSAS.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P3_Peta_Dinamika_Garis_Pantai_DSAS.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P4 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P4_Peta_Prioritas_Rehabilitasi_AHP.png" alt="P4 Prioritas AHP">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P4: Peta Prioritas Rehabilitasi KTH (AHP)</div>
+            <div class="gallery-desc">964 grid 1 ha (CR=0,0065): Tinggi 269 ha, Sedang 676 ha, Rendah 19 ha; total 2.697.508 bibit + catatan silvofishery.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P4_Peta_Prioritas_Rehabilitasi_AHP.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P4_Peta_Prioritas_Rehabilitasi_AHP.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P5 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P5_Peta_Persentase_Mangrove_Sehat.png" alt="P5 Peta % Sehat">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P5: Peta Koroplet % Mangrove Sehat</div>
+            <div class="gallery-desc">Agregasi tingkat desa pesisir dengan 5 kelas Natural Breaks beku (Jenks Optimization).</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P5_Peta_Persentase_Mangrove_Sehat.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P5_Peta_Persentase_Mangrove_Sehat.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P6 -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P6_Peta_Luas_Mangrove_Kritis_Ha.png" alt="P6 Peta Kritis">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P6: Peta Simbol Proporsional Luas Kritis</div>
+            <div class="gallery-desc">Visualisasi lingkaran proporsional luas mangrove kritis (ha) per desa dan status peringatan dini.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P6_Peta_Luas_Mangrove_Kritis_Ha.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P6_Peta_Luas_Mangrove_Kritis_Ha.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- P_TUTUPAN -->
+        <div class="gallery-card">
+          <div class="gallery-img-wrap">
+            <img src="assets/peta_cetak/P_Tutupan_Lahan_Pasir_Sakti.png" alt="Peta Tutupan Lahan">
+          </div>
+          <div class="gallery-card-body">
+            <div class="gallery-title">P: Peta Tutupan Lahan Multikelas ESA</div>
+            <div class="gallery-desc">Klasifikasi 9 kelas ESA WorldCover 2021 resolusi 10 meter untuk seluruh Kecamatan Pasir Sakti.</div>
+            <div class="gallery-actions">
+              <a href="assets/peta_cetak/P_Tutupan_Lahan_Pasir_Sakti.pdf" target="_blank" class="btn-action btn-primary"><i class="fa-solid fa-file-pdf"></i> Unduh PDF</a>
+              <a href="assets/peta_cetak/P_Tutupan_Lahan_Pasir_Sakti.png" target="_blank" class="btn-action btn-outline"><i class="fa-solid fa-image"></i> PNG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KATALOG METADATA TABEL -->
+      <div class="content-card">
+        <h3 class="card-title"><i class="fa-solid fa-database"></i> Katalog Basis Data &amp; Spesifikasi Teknis Dataset</h3>
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">No</th>
+                <th>Nama Dataset</th>
+                <th>Sumber / Penyedia</th>
+                <th>Format Data</th>
+                <th>Resolusi Spasial</th>
+                <th>Lisensi Penggunaan</th>
+                <th>Status Audit</th>
+              </tr>
+            </thead>
+            <tbody id="metadata-table-body">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------------
+         TAB 5: PROFIL WILAYAH & KTH
+         -------------------------------------------------------------------- -->
+    <section id="tab-profile" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Profil Wilayah &amp; Kelompok Tani Hutan (KTH)</h2>
+          <p class="section-subtitle">Gambaran sosio-ekologis 3 desa pesisir fokus (Utara ke Selatan) dan profil indikatif kelompok pelaksana rehabilitasi.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 2rem;">
+        <!-- MULYO SARI (UTARA) -->
+        <div class="content-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--secondary); font-size: 1.1rem; font-weight: 800;">Desa Mulyo Sari</h3>
+            <span class="badge-tag badge-danger">Pesisir Utara (Abrasi Kritis)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Berada di pesisir utara Pasir Sakti dengan garis pantai terbuka yang menerima hantaman gelombang langsung tanpa pelindung delta.
+          </p>
+          <ul style="font-size: 0.775rem; line-height: 1.8; color: var(--text-main); padding-left: 1rem;">
+            <li><b>Luas Wilayah:</b> 1.912,94 ha</li>
+            <li><b>Mangrove Alami:</b> 27,18 ha (24,3% dari total; Sehat 31,64%)</li>
+            <li><b>Laju Pantai (EPR):</b> <code>-3,23 m/thn (Abrasi Aktif; 19 Transek)</code></li>
+            <li><b>KTH Rekanan:</b> KTH Pesisir Mulyo (Indikatif)</li>
+            <li><b>Fokus Tanam:</b> <b>Prioritas Utama</b> (244 ha Tinggi; estimasi batas atas 1.084.336 bibit).</li>
+          </ul>
+        </div>
+
+        <!-- PURWOREJO (TENGAH) -->
+        <div class="content-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--secondary); font-size: 1.1rem; font-weight: 800;">Desa Purworejo</h3>
+            <span class="badge-tag badge-warning">Pesisir Tengah (Tambak)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Kawasan pertambakan udang dan bandeng intensif di koridor tengah. Mangrove tumbuh sebagai sabuk hijau pelindung pematang tambak.
+          </p>
+          <ul style="font-size: 0.775rem; line-height: 1.8; color: var(--text-main); padding-left: 1rem;">
+            <li><b>Luas Wilayah:</b> 1.542,13 ha</li>
+            <li><b>Mangrove Alami:</b> 30,65 ha (27,4% dari total; Sehat 23,16%)</li>
+            <li><b>Laju Pantai (Segmen Tengah):</b> <code>-0,50 m/thn (Indikatif — Belum Terverifikasi Lapangan)</code></li>
+            <li><b>KTH Rekanan:</b> KTH Purworejo Asri (Indikatif)</li>
+            <li><b>Fokus Tanam:</b> Silvofishery &amp; penguatan pematang (20%–30% tutupan tanggul).</li>
+          </ul>
+        </div>
+
+        <!-- LABUHAN RATU (SELATAN) -->
+        <div class="content-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+            <h3 style="color: var(--secondary); font-size: 1.1rem; font-weight: 800;">Desa Labuhan Ratu</h3>
+            <span class="badge-tag badge-info">Pesisir Selatan (Muara)</span>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Terletak di selatan berbatasan dengan estuari delta Sungai Way Sekampung. Kawasan dengan tutupan mangrove terluas dan terpadat.
+          </p>
+          <ul style="font-size: 0.775rem; line-height: 1.8; color: var(--text-main); padding-left: 1rem;">
+            <li><b>Luas Wilayah:</b> 1.711,94 ha</li>
+            <li><b>Mangrove Alami:</b> 53,85 ha (48,2% dari total; Sehat 72,40%)</li>
+            <li><b>Laju Pantai (EPR):</b> <code>+3,59 m/thn (Akresi Sedimen; 25 Transek)</code></li>
+            <li><b>KTH Rekanan:</b> KTH Muara Jaya (Indikatif)</li>
+            <li><b>Fokus Tanam:</b> Pengayaan delta sedimentasi &amp; konservasi sabuk hijau.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KTH PROFILES WITH TRANSPARENT STATUS -->
+      <div class="content-card">
+        <h3 class="card-title">
+          <span><i class="fa-solid fa-people-roof"></i> Rekapitulasi Profil Kelompok Tani Hutan (KTH) Pesisir</span>
+          <span class="badge-tag badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> Status: Rujukan Literatur Ilmiah</span>
+        </h3>
+        <p style="font-size: 0.825rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Catatan Integritas Data: Koordinat titik posko di bawah ini disarikan dari literatur penelitian Safe'i et al. (2020), Okta Mulya Sari (2023), dan Angelina et al. (2025). Angka alokasi bibit pada Prioritas Tinggi adalah estimasi batas atas (4.444 btg/ha) sebelum penyesuaian pola <i>silvofishery</i> tambak aktif.
+        </p>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Nama KTH</th>
+                <th>Desa Naungan</th>
+                <th>Ketua / Kontak (Literatur)</th>
+                <th>Estimasi Anggota</th>
+                <th>Kapasitas Pembibitan</th>
+                <th>Alokasi Bibit Prioritas Tinggi*</th>
+                <th>Status Validasi Lapangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>KTH Pesisir Mulyo</b></td>
+                <td>Mulyo Sari (Utara)</td>
+                <td>Pak Joko Prasetyo (Indikatif)</td>
+                <td>42 Petani Hutan</td>
+                <td>~200.000 bibit/siklus</td>
+                <td><b>1.084.336 bibit (244 ha — Mendesak)</b></td>
+                <td>
+                  <span class="badge-tag badge-warning"><i class="fa-solid fa-location-dot"></i> Lokasi indikatif berdasarkan literatur — menunggu verifikasi GPS lapangan.</span>
+                  <div style="font-size:0.7rem; color:#991b1b; margin-top:4px;"><b>Audit PiP:</b> Koordinat (-5.6020, 105.8170) berada 8.756,8 m di selatan Mulyo Sari (Kec. Sragi).</div>
+                </td>
+              </tr>
+              <tr>
+                <td><b>KTH Purworejo Asri</b></td>
+                <td>Purworejo (Tengah)</td>
+                <td>Pak Slamet Riyadi (Indikatif)</td>
+                <td>28 Petani Hutan</td>
+                <td>~100.000 bibit/siklus</td>
+                <td>26.664 bibit (6 ha)</td>
+                <td>
+                  <span class="badge-tag badge-warning"><i class="fa-solid fa-location-dot"></i> Lokasi indikatif berdasarkan literatur — menunggu verifikasi GPS lapangan.</span>
+                  <div style="font-size:0.7rem; color:#991b1b; margin-top:4px;"><b>Audit PiP:</b> Koordinat (-5.5840, 105.8142) berada 3.358,5 m di selatan Purworejo (Kec. Sragi).</div>
+                </td>
+              </tr>
+              <tr>
+                <td><b>KTH Muara Jaya</b></td>
+                <td>Labuhan Ratu (Selatan)</td>
+                <td>Pak Budi Santoso (Indikatif)</td>
+                <td>35 Petani Hutan</td>
+                <td>~150.000 bibit/siklus</td>
+                <td>84.436 bibit (19 ha)</td>
+                <td>
+                  <span class="badge-tag badge-warning"><i class="fa-solid fa-location-dot"></i> Lokasi indikatif berdasarkan literatur — menunggu verifikasi GPS lapangan.</span>
+                  <div style="font-size:0.7rem; color:#166534; margin-top:4px;"><b>Audit PiP:</b> Koordinat (-5.5725, 105.8115) berada di dalam poligon Labuhan Ratu (0 m).</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PRATINJAU PETA 300 DPI -->
+  <div id="map-preview-modal" class="map-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-preview-title">
+    <div class="map-modal-dialog">
+      <div class="map-modal-header">
+        <h3 id="modal-preview-title" style="font-size: 1rem; color: var(--secondary); font-weight: 700;">Pratinjau Peta Kartografi</h3>
+        <button type="button" id="modal-preview-close" class="btn-action btn-outline" style="flex: 0 0 auto; padding: 0.35rem 0.7rem;">
+          <i class="fa-solid fa-xmark"></i> Tutup
+        </button>
+      </div>
+      <div class="map-modal-body">
+        <img id="modal-preview-img" src="" alt="Pratinjau Peta">
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <b>SIG MANGROVE PASIR SAKTI</b> &copy; 2026 | Sistem Informasi Geografis Pemantauan Kesehatan Mangrove &amp; Prioritas Tanam KTH.
+      </div>
+      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <span><i class="fa-solid fa-graduation-cap"></i> UAP SIG Project</span>
+        <span><i class="fa-solid fa-location-dot"></i> Pasir Sakti, Lampung Timur</span>
+        <span>Standar Desain: SI-PPEM (Sinkron Tahap 4)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL AUTENTIKASI OPERATOR CRUD -->
+  <div id="auth-modal" class="map-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="map-modal-dialog" style="max-width:440px;">
+      <div class="map-modal-header">
+        <h3 id="auth-modal-title" style="font-size:1rem; color:var(--secondary); font-weight:700;"><i class="fa-solid fa-shield-halved"></i> Autentikasi Operasi Tulis CRUD</h3>
+        <button type="button" id="btn-auth-close" class="btn-action btn-outline" style="flex:0 0 auto; padding:0.35rem 0.65rem;">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="auth-login-form" style="padding:1.15rem;">
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.85rem;">
+          Untuk menjaga integritas database, operasi Tambah/Edit/Hapus memerlukan autentikasi Operator KTH atau token JWT Supabase Auth.
+        </p>
+        <div class="form-field">
+          <label for="auth-operator-name">Nama Operator / Petugas KTH</label>
+          <input type="text" id="auth-operator-name" class="form-input" value="Operator KTH Pasir Sakti" required>
+        </div>
+        <div class="form-field">
+          <label for="auth-access-code">Kode Akses Operator (Server)</label>
+          <input type="password" id="auth-access-code" class="form-input" placeholder="Masukkan OPERATOR_ACCESS_CODE">
+        </div>
+        <div class="form-field">
+          <label for="auth-supabase-jwt">Atau Token JWT Supabase Auth (Opsional)</label>
+          <input type="text" id="auth-supabase-jwt" class="form-input" placeholder="Tempel Bearer access_token Supabase jika menggunakan Supabase Auth">
+        </div>
+        <button type="submit" class="btn-action btn-primary" style="width:100%; padding:0.6rem; margin-top:0.25rem;">
+          <i class="fa-solid fa-unlock"></i> Aktifkan Mode Tulis
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI CRUD -->
+  <div id="crud-toast" class="crud-toast"></div>
+
+  <!-- Leaflet JS & Chart.js CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- WebGIS Modular Application Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/ahp_simulator.js"></script>
+  <script src="js/crud_panel.js"></script>
+  <script src="js/spatial_query.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

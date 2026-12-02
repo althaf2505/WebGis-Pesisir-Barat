@@ -1,0 +1,15 @@
+# Data mentah, raster GeoTIFF besar, & backup tidak boleh masuk bundle Vercel Function
+data/raw/
+data/processed/
+data/karantina/
+backup_sebelum_final/
+backup_tahap4/
+backup_tahap5_webgis/
+backup_tahap6_vercel_postgis/
+outputs/
+logs/
+styles/
+webgis.zip
+*.docx
+.env
+node_modules/

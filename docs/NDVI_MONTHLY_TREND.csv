@@ -1,0 +1,8 @@
+Periode,Nama_Bulan,Cakupan_Bebas_Awan_pct,Metode_A_NDVI_Mean_AllObserved,Metode_A_Delta_NDVI,Metode_B_Piksel_Common_All7,Metode_B_Luas_Common_All7_ha,Metode_B_Persen_Kawasan_Mangrove,Metode_B_NDVI_Mean_Common,Metode_B_NDVI_Median_Common,Metode_B_Delta_NDVI,Metode_B_NDVI_Min,Metode_B_NDVI_Max,Metode_B_NDVI_Std,Metode_B_Piksel_Tepat_1,Metode_B_Piksel_Tepat_Min1,Tren_Fisiologis_Vegetasi
+2026-03,Maret 2026,19.6,0.8462,0.0,408,4.08,3.65,0.7664,1.0,0.0,-1.0,1.0,0.3903,251,8,Stabil
+2026-04,April 2026,21.17,0.7555,-0.0907,408,4.08,3.65,0.795,1.0,0.0286,-1.0,1.0,0.3754,269,8,Meningkat
+2026-05,Mei 2026,14.82,0.4412,-0.3143,408,4.08,3.65,0.8984,1.0,0.1034,-0.5424,1.0,0.2634,321,0,Meningkat
+2026-06,Juni 2026,57.27,0.8172,0.376,408,4.08,3.65,0.5942,0.6576,-0.3042,-1.0,1.0,0.3801,97,4,Menurun
+2026-07,Juli 2026,69.99,0.8396,0.0224,408,4.08,3.65,0.7806,1.0,0.1864,-0.4185,1.0,0.328,242,0,Meningkat
+2026-08,Agustus 2026,83.66,0.8344,-0.0052,408,4.08,3.65,0.7021,0.813,-0.0785,-0.4914,1.0,0.3293,140,0,Menurun
+2026-09,September 2026,100.0,0.6757,-0.1587,408,4.08,3.65,0.4911,0.5041,-0.211,-1.0,1.0,0.3632,14,2,Menurun
