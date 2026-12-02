@@ -94,10 +94,13 @@ async function main() {
           kebutuhan_bibit, skor_kesehatan, skor_abrasi_epr, skor_jarak_pantai,
           skor_jarak_muara, skor_elevasi, skor_aksesibilitas, geom
         ) VALUES (
-          $1, $2, (SELECT id FROM public.batas_desa WHERE adm4_name = $2 LIMIT 1),
-          $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
-          ST_SetSRID(ST_GeomFromGeoJSON($13), 4326)
-        )
+  $1, $2::text,
+  (SELECT id FROM public.batas_desa
+   WHERE adm4_name::text = $2::text
+   LIMIT 1),
+  $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+  ST_SetSRID(ST_GeomFromGeoJSON($13), 4326)
+)
         ON CONFLICT (id_grid) DO UPDATE SET
           desa = EXCLUDED.desa,
           id_batas_desa = EXCLUDED.id_batas_desa,
@@ -158,8 +161,8 @@ async function main() {
           p.skor_kerentanan ?? null,
           p.warna_hex || '#7f8c8d',
           statusVerif,
-          p.tahun_data || 2026,
-          JSON.stringify(f.geometry)
+          Number(String(p.tahun_data || '2026').match(/\d{4}$/)?.[0] || 2026),
+JSON.stringify(f.geometry)
         ]
       );
     }
